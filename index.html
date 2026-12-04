@@ -358,6 +358,45 @@
   .log-table td{padding:10px 8px; border-bottom:1px solid rgba(169,123,255,.12); vertical-align:middle;}
   .log-table td a{color:var(--text); text-decoration:none; font-weight:600;}
   .log-table select{background:#140C30; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; font-family:var(--ui); font-weight:600; font-size:14px;}
+  /* ---------- My applications ---------- */
+  .store-warn{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border-radius:12px; margin-bottom:14px; line-height:1.55; font-size:15px;
+    background:rgba(255,209,92,.08); border:1px solid rgba(255,209,92,.45);}
+  .store-warn.bad{background:rgba(255,107,139,.1); border-color:rgba(255,107,139,.55);}
+  .store-warn b{color:var(--gold);} .store-warn.bad b{color:var(--coral);}
+  .store-warn p{margin:0;} .store-warn .acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .store-warn .ico{font-size:20px; line-height:1.3;}
+  .store-line{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--muted); padding:12px 0 4px; border-top:1px solid var(--line); margin-top:16px;}
+  .store-line .grow{flex:1 1 260px;}
+  .sm-btn{font-family:var(--ui); font-weight:700; font-size:14px; letter-spacing:.05em; text-transform:uppercase; color:var(--text); background:rgba(124,58,237,.15);
+    border:1px solid var(--line); border-radius:8px; padding:0 14px; min-height:40px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;}
+  .sm-btn:hover{border-color:var(--cyan);} .sm-btn:focus-visible, .chip:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .sm-btn.gold{color:#0B0620; background:var(--gold); border-color:var(--gold);}
+  .sm-btn.warn{color:var(--coral); border-color:rgba(255,107,139,.55);}
+  .app-msg{font-size:14px; min-height:20px; margin:8px 0 0; color:var(--green);} .app-msg.err{color:var(--coral);}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .chip{font-family:var(--ui); font-weight:700; font-size:14px; letter-spacing:.04em; color:var(--muted); background:rgba(0,0,0,.3); border:1px solid var(--line);
+    border-radius:999px; padding:0 14px; min-height:38px; cursor:pointer;}
+  .chip b{color:var(--text); margin-left:4px;}
+  .chip[aria-pressed=true]{color:#0B0620; background:var(--cyan); border-color:var(--cyan);} .chip[aria-pressed=true] b{color:#0B0620;}
+  .chip.fu{border-color:rgba(255,209,92,.5);}
+  .app-list{display:grid; gap:10px;}
+  .app{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 16px; align-items:start; padding:14px 16px; border-radius:12px; background:rgba(0,0,0,.28); border:1px solid rgba(169,123,255,.18);}
+  .app-title{font-weight:700; font-size:16px; color:var(--text); text-decoration:none; overflow-wrap:anywhere;}
+  .app-title:hover{color:var(--cyan);}
+  .app-sub{font-size:14px; color:var(--muted); margin-top:3px;} .app-sub .dot{margin:0 6px; opacity:.6;}
+  .app select{background:#140C30; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:0 10px; min-height:40px; font-family:var(--ui); font-weight:700; font-size:16px;}
+  .app select.s-Interview{border-color:var(--cyan);} .app select.s-Offer{border-color:var(--green);} .app select.s-Rejected{border-color:rgba(255,107,139,.6);}
+  .app-row{grid-column:1/-1; display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .app-fu{grid-column:1/-1; display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:14px; color:var(--gold); background:rgba(255,209,92,.07); border:1px solid rgba(255,209,92,.3); border-radius:8px; padding:6px 10px;}
+  .app-notes{grid-column:1/-1;}
+  .app-notes summary{cursor:pointer; font-size:14px; color:var(--muted); min-height:32px; display:inline-flex; align-items:center;}
+  .app-notes textarea, .app-add input, .restore-paste textarea{width:100%; background:rgba(5,3,14,.6); border:1px solid var(--line); border-radius:8px; color:var(--text); font:16px/1.5 var(--body); padding:10px 12px;}
+  .app-notes textarea{min-height:80px; margin-top:6px;}
+  .app-add{margin-top:14px;} .app-add summary, .restore-paste summary{cursor:pointer; font-family:var(--ui); font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--cyan); min-height:40px; display:inline-flex; align-items:center;}
+  .app-add form{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:8px; margin-top:8px;}
+  .app-add label, .restore-paste label{display:block;} .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+  .restore-paste{flex-basis:100%;} .restore-paste textarea{min-height:90px; font:13px/1.5 var(--mono);}
+  @media(max-width:700px){ .app-add form{grid-template-columns:1fr;} .app{grid-template-columns:minmax(0,1fr);} }
   .pipeline{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px;}
   .pipeline div{border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; background:rgba(0,0,0,.25);}
   .pipeline b{display:block; font-family:var(--display); font-size:26px;}
@@ -468,7 +507,7 @@
   </div>
   <div class="hud-btns">
     <button class="hbtn" data-open="achModal">🏆 <span class="lbl">Achievements</span> <span class="n" id="hudAch">0/0</span></button>
-    <button class="hbtn" data-open="logModal">📜 <span class="lbl">Quest log</span> <span class="n" id="hudApps">0</span></button>
+    <button class="hbtn" data-jump="applications">📜 <span class="lbl">Quest log</span> <span class="n" id="hudApps">0</span></button>
     <a class="hbtn" href="#arcade">🎮 <span class="lbl">Arcade</span></a>
     <button class="hbtn" id="soundBtn" aria-label="Toggle sound">🔊</button>
   </div>
@@ -579,6 +618,41 @@
     <div id="resultsHost"></div>
   </section>
 
+  <section class="section reveal" id="applications">
+    <div class="sec-head">
+      <div><div class="lv">QUEST LOG · YOUR APPLICATIONS</div><h2>My applications</h2>
+      <p>Every job you mark <b>＋ I applied</b> lands here. Come back any time to open the posting, update the status, and keep notes.</p></div>
+    </div>
+    <div class="holo">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <div id="storeWarn"></div>
+      <div class="chips" id="appChips" role="group" aria-label="Filter applications"></div>
+      <div id="appList"></div>
+      <details class="app-add">
+        <summary>＋ Add an application from somewhere else</summary>
+        <form id="appAddForm" novalidate>
+          <label><span class="sr">Role</span><input id="addRole" placeholder="Role, e.g. Graduate Analyst" maxlength="200" required></label>
+          <label><span class="sr">Company</span><input id="addCompany" placeholder="Company" maxlength="200"></label>
+          <label><span class="sr">Link to the posting</span><input id="addUrl" placeholder="Link (optional)" maxlength="500" inputmode="url"></label>
+          <button class="sm-btn gold" type="submit">Add</button>
+        </form>
+      </details>
+      <div class="store-line">
+        <span class="grow">💾 <b>Saved in this browser on this device only.</b> It stays when you close the tab or restart, but it's lost if you clear browsing data, use a private window, or switch browser or device.</span>
+        <button class="sm-btn" id="appBackup" type="button">⬇ Back up</button>
+        <button class="sm-btn" id="appCopy" type="button">Copy</button>
+        <label class="sm-btn" for="appRestoreFile" tabindex="0" id="appRestoreLbl">⬆ Restore</label>
+        <input type="file" id="appRestoreFile" accept=".json,application/json" hidden>
+        <details class="restore-paste">
+          <summary>Restore from copied text instead</summary>
+          <label><span class="sr">Paste a backup</span><textarea id="appRestoreText" placeholder="Paste the text you copied with the Copy button"></textarea></label>
+          <button class="sm-btn" id="appRestoreGo" type="button">Restore from text</button>
+        </details>
+      </div>
+      <p class="app-msg" id="appMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section class="section reveal" id="arcade">
     <div class="sec-head">
       <div><div class="lv">ARCADE · TRAINING GROUNDS</div><h2>Mini-games</h2>
@@ -618,13 +692,6 @@
   <div class="holo"><span class="corner tl"></span><span class="corner br"></span>
     <div class="modal-head"><h3 id="achTitle">Achievements</h3><button class="x" data-close aria-label="Close">✕</button></div>
     <div class="modal-body"><div class="ach-grid" id="achGrid"></div></div>
-  </div>
-</div>
-<div class="modal" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
-  <div class="holo"><span class="corner tl"></span><span class="corner br"></span>
-    <div class="modal-head"><h3 id="logTitle">Quest log</h3><button class="x" data-close aria-label="Close">✕</button></div>
-    <div class="modal-body"><div class="pipeline" id="pipeline"></div>
-    <div id="logBody"></div></div>
   </div>
 </div>
 <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
@@ -1331,7 +1398,7 @@ function jobCard(job, idx){
         <button class="tailor-btn" data-idx="${idx}" aria-expanded="false">Strategy guide ▾</button>
         <div class="act-right">
           ${window.JQ && JQ.isLogged(jobKey(job))
-            ? `<button class="log-btn done" data-idx="${idx}" disabled>✓ In quest log</button>`
+            ? `<button class="log-btn done" data-idx="${idx}" disabled>✓ In My applications</button>`
             : `<button class="log-btn" data-idx="${idx}" title="Applied? Log it to earn XP and track it in your quest log">＋ I applied</button>`}
           <a class="job-apply" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View &amp; apply →</a>
         </div>
@@ -1383,7 +1450,7 @@ document.getElementById('resultsHost').addEventListener('click', (e) => {
   if(log && !log.disabled){
     const job = currentRanked[+log.dataset.idx];
     emit('apply', { key: jobKey(job), title: job.title || 'Untitled role', company: job.company_name || '', url: safeUrl(job.url), fit: job._percent });
-    log.textContent = '✓ In quest log'; log.classList.add('done'); log.disabled = true;
+    log.textContent = '✓ In My applications'; log.classList.add('done'); log.disabled = true;
     return;
   }
   if(e.target.closest('.job-apply')) emit('view');
@@ -1644,13 +1711,7 @@ const JQ = (function(){
         break;
       case 'copy': unlock('copy'); break;
       case 'apply':
-        if(isLogged(d.key)) break;
-        st.apps.unshift({ key:d.key, title:d.title, company:d.company, url:d.url, fit:d.fit, date:Date.now(), status:'Applied', rewarded:['Applied'] });
-        save();
-        addXP(50, 'Application logged');
-        if(st.apps.length >= 1) unlock('apply1');
-        if(st.apps.length >= 5) unlock('apply5');
-        if(st.apps.length >= 10) unlock('apply10');
+        logApp(d);
         break;
     }
     renderHUD();
@@ -1658,7 +1719,7 @@ const JQ = (function(){
   const isLogged = (key) => st.apps.some(a => a.key === key);
 
   /* ---------- modals ---------- */
-  function openModal(id){ $(id).classList.add('open'); document.body.classList.add('modal-up'); if(id === 'achModal') renderAch(); if(id === 'logModal') renderLog(); const x = $(id).querySelector('[data-close]'); if(x) x.focus(); }
+  function openModal(id){ $(id).classList.add('open'); document.body.classList.add('modal-up'); if(id === 'achModal') renderAch(); const x = $(id).querySelector('[data-close]'); if(x) x.focus(); }
   function closeModal(m){ m.classList.remove('open'); if(!document.querySelector('.modal.open')) document.body.classList.remove('modal-up'); if(m.id === 'gameModal') Games.stop(); }
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-open]'); if(o){ openModal(o.dataset.open); return; }
@@ -1671,32 +1732,196 @@ const JQ = (function(){
   function renderAch(){
     $('achGrid').innerHTML = ACH.map(a => `<div class="ach${st.ach[a.id] ? ' got' : ''}"><div class="badge"><span>${a.icon}</span></div><div><b>${a.name}</b><small>${a.desc}</small><em>+${a.xp} XP${st.ach[a.id] ? ' · UNLOCKED' : ''}</em></div></div>`).join('');
   }
-  function renderLog(){
-    const count = (s) => st.apps.filter(a => a.status === s).length;
-    $('pipeline').innerHTML = STATUSES.map(s => `<div><b>${count(s)}</b><span>${s}</span></div>`).join('');
+  /* ---------- My applications ---------- */
+  const escH = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DAY = 86400000;
+  const daysSince = (t) => Math.floor((Date.now() - t) / DAY);
+  const okUrl = (u) => { try{ const x = new URL(String(u)); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch(e){ return ''; } };
+  // Is saving possible at all in this window? (Some private modes and strict settings block it.)
+  const storageOK = (() => { try{ localStorage.setItem('jobquest.test', '1'); localStorage.removeItem('jobquest.test'); return true; } catch(e){ return false; } })();
+  let appFilter = 'all';
+  const needsFollowUp = (a) => a.status === 'Applied' && daysSince(a.date) >= 7 && (!a.followed || daysSince(a.followed) >= 7);
+  const msg = (text, err) => { const m = $('appMsg'); m.textContent = text; m.classList.toggle('err', !!err); };
+
+  function logApp(d){
+    if(st.apps.some(a => a.key === d.key)) return false;
+    st.apps.unshift({ key:d.key, title:d.title, company:d.company, url:d.url, fit:d.fit, date:Date.now(), status:'Applied', rewarded:['Applied'], notes:'' });
+    save();
+    addXP(50, 'Application logged');
+    if(st.apps.length >= 1) unlock('apply1');
+    if(st.apps.length >= 5) unlock('apply5');
+    if(st.apps.length >= 10) unlock('apply10');
+    if(st.apps.length === 1){
+      // Ask the browser to keep this site's data even when it's short on space (Safari, mostly).
+      try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
+      toast('xp', storageOK ? 'Saved in this browser only' : 'Not saved in this window', 'See My applications', '💾');
+    }
+    renderApps();
+    return true;
+  }
+
+  function storeWarning(){
+    if(!storageOK) return `<div class="store-warn bad"><span class="ico">⚠️</span><div><p><b>Nothing can be saved in this window.</b> Your browser is blocking storage here (often a private window or strict privacy settings), so your applications, XP and achievements will be gone when you close it. Open the site in a normal window to keep them, or use Back up before you leave.</p></div></div>`;
+    if(st.apps.length && !st.storeNoteSeen) return `<div class="store-warn"><span class="ico">💾</span><div><p><b>Heads up: your list lives in this browser.</b> It's still here if you close the tab, quit the browser or restart. It's lost if you clear browsing data, use a private window, or switch browser or device, and Safari can clear it after 7 days without a visit. Use <b>Back up</b> to keep a copy.</p>
+      <div class="acts"><button class="sm-btn gold" type="button" data-store="backup">⬇ Back up now</button><button class="sm-btn" type="button" data-store="seen">Got it</button></div></div></div>`;
+    const stale = !st.lastExport || st.apps.length - (st.lastExportCount || 0) >= 5 || Date.now() - st.lastExport > 14 * DAY;
+    const snoozed = st.nudgeSnooze && Date.now() - st.nudgeSnooze < 7 * DAY;
+    if(st.apps.length >= 5 && stale && !snoozed) return `<div class="store-warn"><span class="ico">🛟</span><div><p><b>You've logged ${st.apps.length} applications.</b> ${st.lastExport ? `Your last backup was ${daysSince(st.lastExport)} day${daysSince(st.lastExport) === 1 ? '' : 's'} ago.` : "You haven't backed them up yet."} A backup file means you won't lose them if this browser's data is cleared.</p>
+      <div class="acts"><button class="sm-btn gold" type="button" data-store="backup">⬇ Back up now</button><button class="sm-btn" type="button" data-store="later">Later</button></div></div></div>`;
+    return '';
+  }
+
+  function renderApps(){
+    if(!$('appList')) return;
+    $('storeWarn').innerHTML = storeWarning();
+    const counts = { all: st.apps.length, follow: st.apps.filter(needsFollowUp).length };
+    STATUSES.forEach(x => counts[x] = st.apps.filter(a => a.status === x).length);
+    const chips = [['all', 'All'], ...STATUSES.map(x => [x, x])];
+    if(counts.follow) chips.push(['follow', 'Follow up']);
+    if(appFilter === 'follow' && !counts.follow) appFilter = 'all';
+    $('appChips').innerHTML = st.apps.length ? chips.map(([k, l]) => `<button class="chip${k === 'follow' ? ' fu' : ''}" type="button" data-filter="${k}" aria-pressed="${k === appFilter}">${l}<b>${counts[k]}</b></button>`).join('') : '';
     if(!st.apps.length){
-      $('logBody').innerHTML = `<div class="empty-state">No quests logged yet. On the quest board, hit <b>＋ I applied</b> after you apply to a job to track it here and earn XP.</div>`;
+      $('appList').innerHTML = `<div class="empty-state">No applications yet. Scan your resume, open a quest, and press <b>＋ I applied</b> after you apply. It'll be saved here with a link back to the posting.</div>`;
       return;
     }
-    const esc2 = (t) => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    $('logBody').innerHTML = `<table class="log-table"><thead><tr><th>QUEST</th><th>FIT</th><th>LOGGED</th><th>STATUS</th></tr></thead><tbody>${
-      st.apps.map((a, i) => `<tr><td><a href="${esc2(a.url)}" target="_blank" rel="noopener noreferrer">${esc2(a.title)}</a><br><small style="color:var(--muted)">${esc2(a.company)}</small></td>
-        <td>${a.fit}%</td><td>${new Date(a.date).toLocaleDateString()}</td>
-        <td><select data-app="${i}" aria-label="Status for ${esc2(a.title)}">${STATUSES.map(s => `<option${s === a.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')
-    }</tbody></table>`;
+    const shown = st.apps.filter(a => appFilter === 'all' || (appFilter === 'follow' ? needsFollowUp(a) : a.status === appFilter));
+    if(!shown.length){ $('appList').innerHTML = `<div class="empty-state">Nothing in this group yet.</div>`; return; }
+    const fmt = (t) => new Date(t).toLocaleDateString(undefined, { day:'numeric', month:'short', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+    const ago = (t) => { const d = daysSince(t); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+    $('appList').innerHTML = `<div class="app-list">${shown.map(a => {
+      const k = escH(a.key), url = okUrl(a.url);
+      return `<article class="app" data-key="${k}">
+        <div>
+          ${url ? `<a class="app-title" href="${escH(url)}" target="_blank" rel="noopener noreferrer">${escH(a.title)} ↗</a>` : `<span class="app-title">${escH(a.title)}</span>`}
+          <div class="app-sub">${a.company ? escH(a.company) + '<span class="dot">·</span>' : ''}Applied ${escH(fmt(a.date))} (${ago(a.date)})${typeof a.fit === 'number' ? `<span class="dot">·</span>${a.fit}% fit` : ''}</div>
+        </div>
+        <select class="s-${escH(a.status)}" data-app-status="${k}" aria-label="Status for ${escH(a.title)}">${STATUSES.map(x => `<option${x === a.status ? ' selected' : ''}>${x}</option>`).join('')}</select>
+        ${needsFollowUp(a) ? `<div class="app-fu">⏰ Applied ${daysSince(a.date)} days ago with no update. A short, polite follow-up email can help.<button class="sm-btn" type="button" data-app-followed="${k}">I followed up</button></div>` : ''}
+        <details class="app-notes"${a.notes ? ' open' : ''}><summary>Notes${a.notes ? '' : ' (contacts, interview dates, salary…)'}</summary>
+          <label><span class="sr">Notes for ${escH(a.title)}</span><textarea data-app-notes="${k}" maxlength="2000" placeholder="Who you spoke to, next steps, interview date…">${escH(a.notes || '')}</textarea></label></details>
+        <div class="app-row">${url ? `<a class="sm-btn" href="${escH(url)}" target="_blank" rel="noopener noreferrer">Open posting ↗</a>` : ''}<button class="sm-btn warn" type="button" data-app-remove="${k}">Remove</button></div>
+      </article>`; }).join('')}</div>`;
   }
-  document.addEventListener('change', (e) => {
-    const sel = e.target.closest('select[data-app]'); if(!sel) return;
-    const a = st.apps[+sel.dataset.app]; a.status = sel.value;
+
+  function setStatus(a, status){
+    a.status = status; a.updated = Date.now();
     a.rewarded = a.rewarded || [];
-    if(!a.rewarded.includes(a.status)){
-      a.rewarded.push(a.status);
-      if(a.status === 'Interview'){ addXP(100, 'Interview landed!'); unlock('interview'); }
-      if(a.status === 'Offer'){ addXP(300, 'OFFER!'); unlock('offer'); }
-      if(a.status === 'Rejected'){ addXP(25, 'XP for persistence'); unlock('respawn'); }
+    if(!a.rewarded.includes(status)){
+      a.rewarded.push(status);
+      if(status === 'Interview'){ addXP(100, 'Interview landed!'); unlock('interview'); }
+      if(status === 'Offer'){ addXP(300, 'OFFER!'); unlock('offer'); }
+      if(status === 'Rejected'){ addXP(25, 'XP for persistence'); unlock('respawn'); }
     }
-    save(); renderLog(); renderHUD();
-  });
+    save(); renderApps(); renderHUD();
+  }
+  const findApp = (k) => st.apps.find(a => a.key === k);
+
+  /* backup / restore */
+  function backupJSON(){
+    return JSON.stringify({ format:'job-quest-backup', version:1, exportedAt:new Date().toISOString(), apps:st.apps,
+      progress:{ xp:st.xp, ach:st.ach, bestBlaster:st.bestBlaster, bossWins:st.bossWins } }, null, 1);
+  }
+  function markBackedUp(){ st.lastExport = Date.now(); st.lastExportCount = st.apps.length; st.storeNoteSeen = true; save(); renderApps(); }
+  function downloadBackup(){
+    const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+    const name = `job-quest-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+    try{
+      const url = URL.createObjectURL(new Blob([backupJSON()], { type:'application/json' }));
+      const link = document.createElement('a'); link.href = url; link.download = name;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      markBackedUp(); msg(`Backup saved as ${name}. Keep it somewhere safe, like your email or cloud drive.`);
+    } catch(e){ msg("Couldn't save a file here. Use Copy instead and paste it somewhere safe.", true); }
+  }
+  async function copyBackup(){
+    try{ await navigator.clipboard.writeText(backupJSON()); markBackedUp(); msg('Backup copied. Paste it into a note or an email to yourself.'); }
+    catch(e){ msg("Couldn't copy here. Use Back up to save a file instead.", true); }
+  }
+  const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
+  function restore(text){
+    let data;
+    try{ data = JSON.parse(text); } catch(e){ msg("That doesn't look like a Job Quest backup. Use the file or text from Back up or Copy.", true); return; }
+    const list = Array.isArray(data) ? data : data && Array.isArray(data.apps) ? data.apps : null;
+    if(!list){ msg("That doesn't look like a Job Quest backup. Use the file or text from Back up or Copy.", true); return; }
+    let added = 0, updated = 0;
+    for(const r of list.slice(0, 2000)){
+      if(!r || typeof r !== 'object' || !r.title) continue;
+      const date = Number(r.date), item = {
+        key: clip(r.key || ('restored-' + Math.random().toString(36).slice(2)), 300), title: clip(r.title, 200), company: clip(r.company, 200),
+        url: okUrl(r.url), fit: Number.isFinite(r.fit) && r.fit >= 0 && r.fit <= 100 ? Math.round(r.fit) : null,
+        date: Number.isFinite(date) && date > 0 && date <= Date.now() + DAY ? date : Date.now(),
+        status: STATUSES.includes(r.status) ? r.status : 'Applied', notes: clip(r.notes, 2000),
+        rewarded: Array.isArray(r.rewarded) ? r.rewarded.filter(x => STATUSES.includes(x)) : [STATUSES.includes(r.status) ? r.status : 'Applied'],
+        followed: Number.isFinite(r.followed) ? r.followed : undefined, updated: Number.isFinite(r.updated) ? r.updated : undefined
+      };
+      const have = findApp(item.key);
+      if(!have){ st.apps.push(item); added++; }
+      else if((item.updated || 0) > (have.updated || 0)){ Object.assign(have, item); updated++; }
+    }
+    const p = data && data.progress;
+    if(p && typeof p === 'object'){
+      if(Number.isFinite(p.xp)) st.xp = Math.max(st.xp, Math.min(p.xp, 1e6));
+      if(p.ach && typeof p.ach === 'object') for(const id in p.ach) if(ACH_BY[id] && !st.ach[id]) st.ach[id] = Number(p.ach[id]) || Date.now();
+      if(Number.isFinite(p.bestBlaster)) st.bestBlaster = Math.max(st.bestBlaster, p.bestBlaster);
+      if(Number.isFinite(p.bossWins)) st.bossWins = Math.max(st.bossWins, p.bossWins);
+    }
+    st.apps.sort((x, y) => y.date - x.date);
+    st.storeNoteSeen = true; save(); appFilter = 'all'; renderApps(); renderHUD();
+    msg(`Restored: ${added} added${updated ? `, ${updated} updated` : ''}. You now have ${st.apps.length} application${st.apps.length === 1 ? '' : 's'}.`);
+  }
+
+  if($('appList')){
+    document.addEventListener('click', (e) => {
+      const j = e.target.closest('[data-jump]');
+      if(j){ const t = $(j.dataset.jump); if(t) t.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+      const f = e.target.closest('[data-filter]'); if(f){ appFilter = f.dataset.filter; renderApps(); return; }
+      const sb = e.target.closest('[data-store]');
+      if(sb){ const v = sb.dataset.store;
+        if(v === 'backup') downloadBackup();
+        if(v === 'seen'){ st.storeNoteSeen = true; save(); renderApps(); }
+        if(v === 'later'){ st.nudgeSnooze = Date.now(); save(); renderApps(); }
+        return; }
+      const fu = e.target.closest('[data-app-followed]');
+      if(fu){ const a = findApp(fu.dataset.appFollowed); if(a){ a.followed = a.updated = Date.now(); save(); renderApps(); msg('Nice. We\'ll nudge you again in a week if nothing changes.'); } return; }
+      const rm = e.target.closest('[data-app-remove]');
+      if(rm){
+        if(rm.dataset.armed !== '1'){ rm.dataset.armed = '1'; rm.textContent = 'Tap again to remove'; setTimeout(() => { if(rm.isConnected){ rm.dataset.armed = ''; rm.textContent = 'Remove'; } }, 3000); return; }
+        const i = st.apps.findIndex(a => a.key === rm.dataset.appRemove);
+        if(i >= 0){ const [gone] = st.apps.splice(i, 1); save(); renderApps(); renderHUD(); msg(`Removed "${gone.title}".`); }
+      }
+    });
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-app-status]');
+      if(sel){ const a = findApp(sel.dataset.appStatus); if(a) setStatus(a, sel.value); }
+    });
+    let noteTimer;
+    document.addEventListener('input', (e) => {
+      const ta = e.target.closest('textarea[data-app-notes]'); if(!ta) return;
+      const a = findApp(ta.dataset.appNotes); if(!a) return;
+      a.notes = ta.value.slice(0, 2000); a.updated = Date.now();
+      clearTimeout(noteTimer); noteTimer = setTimeout(save, 400);
+    });
+    $('appAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = $('addRole').value.trim(), company = $('addCompany').value.trim(), rawUrl = $('addUrl').value.trim();
+      if(!role){ msg('Add the role you applied for.', true); $('addRole').focus(); return; }
+      const url = rawUrl ? okUrl(/^https?:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl) : '';
+      if(rawUrl && !url){ msg("That link doesn't look right. Leave it blank or paste the full address.", true); return; }
+      logApp({ key:'manual-' + Date.now(), title:role.slice(0, 200), company:company.slice(0, 200), url, fit:null });
+      e.target.reset(); msg(`Added "${role}".`);
+    });
+    $('appBackup').addEventListener('click', downloadBackup);
+    $('appCopy').addEventListener('click', copyBackup);
+    $('appRestoreLbl').addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('appRestoreFile').click(); } });
+    $('appRestoreFile').addEventListener('change', (e) => {
+      const file = e.target.files[0]; e.target.value = '';
+      if(!file) return;
+      if(file.size > 5e6){ msg('That file is too big to be a Job Quest backup.', true); return; }
+      file.text().then(restore, () => msg("Couldn't read that file.", true));
+    });
+    $('appRestoreGo').addEventListener('click', () => { const t = $('appRestoreText').value.trim(); if(t){ restore(t); $('appRestoreText').value = ''; } else msg('Paste your backup text first.', true); });
+    renderApps();
+  }
 
   /* =================== ARCADE =================== */
   const Games = (function(){
