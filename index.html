@@ -421,97 +421,133 @@
   }
 
   /* =================================================================
-     Cinematic intro + sunset palette
+     Cinematic intro: a "Now Hiring" split-flap departures board
      ================================================================= */
   :root{
-    --violet:#FF6FAE;
-    --pink:#FF4F8B;
-    --coral:#FF8A4C;
-    --sun:#FFC86B;
+    --violet:#FFD23F;
+    --pink:#FFB627;
+    --coral:#FF6B5B;
+    --amber:#FFD23F;
+    --flap-ink:#F4EFE2;
     --poster:'Anton','Impact','Arial Narrow Bold',sans-serif;
-    --grad:linear-gradient(120deg,#FF4F8B 0%,#FF8A4C 55%,#FFC86B 100%);
+    --grad:linear-gradient(120deg,#FFE45C 0%,#FFB627 100%);
   }
-  .blob.b1{background:#6B23D9;}
-  .blob.b2{background:#FF3D7F;}
-  .blob.b3{background:#FF8A3D; opacity:.16;}
-  ::selection{background:rgba(255,79,139,.45);}
+  .blob.b1{background:#2E2A6B; opacity:.5;}
+  .blob.b2{background:#FFB627; opacity:.12;}
+  .blob.b3{background:#1FB6FF; opacity:.12;}
+  ::selection{background:rgba(255,210,63,.45); color:#111;}
 
   .intro{position:relative; height:320vh;}
-  .stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#0A0614;}
-  .scene{position:absolute; inset:0; will-change:transform;}
-  .sky{position:absolute; inset:0;
-    background:linear-gradient(180deg,#140630 0%,#3A0F5E 26%,#8E1F74 44%,#E2386F 58%,#FF7A45 70%,#FFB55E 80%,#FFD58A 86%);}
-  .stars{position:absolute; inset:0 0 50% 0; opacity:.7;
-    background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),
-      radial-gradient(1.2px 1.2px at 46% 22%,#fff,transparent),radial-gradient(1px 1px at 63% 12%,#fff,transparent),
-      radial-gradient(1.4px 1.4px at 78% 26%,#fff,transparent),radial-gradient(1px 1px at 90% 9%,#fff,transparent),
-      radial-gradient(1px 1px at 6% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 36% 36%,#fff,transparent),
-      radial-gradient(1px 1px at 84% 40%,#fff,transparent);}
-  .sun{position:absolute; left:50%; top:44%; width:min(58vmin,560px); aspect-ratio:1; border-radius:50%; translate:-50% 0;
-    background:linear-gradient(180deg,#FFF1B8 0%,#FFC86B 35%,#FF7A45 62%,#FF3D7F 100%);
-    box-shadow:0 0 120px 30px rgba(255,140,80,.45), 0 0 260px 80px rgba(255,61,127,.25);
-    -webkit-mask:linear-gradient(180deg,#000 52%,transparent 52%,transparent 55%,#000 55%,#000 61%,transparent 61%,transparent 65%,#000 65%,#000 70%,transparent 70%,transparent 75.5%,#000 75.5%,#000 80%,transparent 80%,transparent 86.5%,#000 86.5%);
-            mask:linear-gradient(180deg,#000 52%,transparent 52%,transparent 55%,#000 55%,#000 61%,transparent 61%,transparent 65%,#000 65%,#000 70%,transparent 70%,transparent 75.5%,#000 75.5%,#000 80%,transparent 80%,transparent 86.5%,#000 86.5%);}
-  .haze{position:absolute; left:0; right:0; top:52%; height:30%; background:linear-gradient(180deg,transparent,rgba(255,120,90,.35) 45%,transparent);}
-  .city{position:absolute; left:-5%; width:110%; bottom:0; display:block; will-change:transform;}
-  .city.c1{height:62%; opacity:.9;}
-  .city.c2{height:50%;}
-  .city.c3{height:36%;}
-  .ground{position:absolute; left:0; right:0; bottom:0; height:9%; background:linear-gradient(180deg,#0B0418,#07060D);}
-  .scene-copy{position:absolute; left:0; right:0; top:11%; text-align:center; padding:0 20px; opacity:0; will-change:transform,opacity;}
-  .scene-copy .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:#FFE3C2;}
-  .scene-copy h2{font-family:var(--poster); font-weight:400; text-transform:uppercase; margin:14px 0 0; line-height:.9;
-    font-size:clamp(40px,7.4vw,112px); letter-spacing:.01em; color:#FFF4E6;
-    text-shadow:0 2px 0 #FF4F8B, 0 6px 0 rgba(122,20,90,.85), 0 24px 50px rgba(40,5,40,.6);}
-  .scene-copy h2 em{font-style:normal; background:linear-gradient(180deg,#FFF1B8,#FFC86B 45%,#FF7A45); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 6px 0 rgba(122,20,90,.85));}
+  .stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;
+    background:radial-gradient(ellipse 70% 60% at 50% 38%,#1B1A2A 0%,#0B0A12 60%,#060509 100%);}
+  .scene{position:absolute; inset:0; display:grid; place-items:center; perspective:1200px;}
+  .ceiling{position:absolute; left:0; right:0; top:0; height:34%;
+    background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.05) 118px 120px);
+    -webkit-mask-image:linear-gradient(#000,transparent); mask-image:linear-gradient(#000,transparent);}
+  .ceiling::after{content:''; position:absolute; left:8%; right:8%; top:22%; height:3px; border-radius:3px;
+    background:linear-gradient(90deg,transparent,rgba(255,240,200,.55),transparent); box-shadow:0 0 40px 8px rgba(255,230,180,.18);}
+  .floor{position:absolute; left:0; right:0; bottom:0; height:30%;
+    background:linear-gradient(180deg,transparent,rgba(255,210,63,.05)),
+      repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.04) 79px 80px);
+    -webkit-mask-image:linear-gradient(transparent,#000); mask-image:linear-gradient(transparent,#000);}
+
+  .board{--t:clamp(13px,1.75vw,28px); position:relative; padding:calc(var(--t) * .9); border-radius:14px; will-change:transform;
+    background:linear-gradient(180deg,#17161C,#0E0D12); border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 0 0 6px #0A0A0D, 0 0 0 7px rgba(255,255,255,.06), 0 60px 120px -30px rgba(0,0,0,.9), 0 0 140px -20px rgba(255,210,63,.18);
+    -webkit-box-reflect:below 18px linear-gradient(transparent 62%,rgba(255,255,255,.16));}
+  .board-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:calc(var(--t) * .7); gap:20px;}
+  .board-title{display:flex; align-items:center; gap:12px; font-family:var(--poster); font-size:calc(var(--t) * 1.35); letter-spacing:.06em; color:var(--amber);}
+  .board-title .lamp{width:10px; height:10px; border-radius:50%; background:#3BE37F; box-shadow:0 0 12px #3BE37F; animation:blink 1.4s steps(2) infinite;}
+  @keyframes blink{50%{opacity:.25;}}
+  .board-clock{font-family:var(--mono); font-weight:700; font-size:calc(var(--t) * .85); color:var(--amber); letter-spacing:.08em;}
+  .board-head, .row{display:grid; grid-template-columns:repeat(4,auto); column-gap:calc(var(--t) * .7);}
+  .board-head{font-family:var(--mono); font-size:calc(var(--t) * .42); letter-spacing:.22em; color:rgba(255,210,63,.75); padding:0 2px 8px; border-bottom:1px solid rgba(255,255,255,.07); margin-bottom:8px;}
+  .row{padding:4px 0;}
+  .cell{display:flex; gap:2px;}
+  .tile{position:relative; width:var(--t); height:calc(var(--t) * 1.42); border-radius:3px; display:grid; place-items:center;
+    font-family:var(--mono); font-weight:700; font-size:calc(var(--t) * .82); color:var(--flap-ink);
+    background:linear-gradient(180deg,#26252C 0%,#1C1B21 49%,#050507 49.5%,#050507 51%,#1E1D23 51.5%,#151419 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 1px 1px rgba(0,0,0,.6);}
+  .tile.flip{animation:flap .11s ease-in;}
+  @keyframes flap{0%{transform:rotateX(0);} 50%{transform:rotateX(-80deg); filter:brightness(.6);} 100%{transform:rotateX(0);}}
+  .cell.fit .tile{color:var(--amber);}
+  .cell.st .tile{color:var(--st,#F4EFE2);}
+  .row.go .cell.st .tile{text-shadow:0 0 10px currentColor;}
+
+  .scrim{position:absolute; inset:0; background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(6,5,9,.78),rgba(6,5,9,.55)); opacity:0; pointer-events:none;}
+  .scene-copy{position:absolute; left:0; right:0; top:50%; translate:0 -50%; text-align:center; padding:0 20px; opacity:0; will-change:transform,opacity;}
+  .scene-copy .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--amber);}
+  .scene-copy h2{font-family:var(--poster); font-weight:400; text-transform:uppercase; margin:16px 0 0; line-height:.92;
+    font-size:clamp(40px,7.4vw,112px); letter-spacing:.01em; color:#FFFDF6; text-shadow:0 20px 60px rgba(0,0,0,.7);}
+  .scene-copy h2 em{font-style:normal; color:#111; background:var(--amber); padding:0 .18em; display:inline-block; margin-top:.08em;
+    box-shadow:0 0 60px rgba(255,210,63,.35); transform:rotate(-1.5deg);}
   .scene-copy .nw{white-space:nowrap;}
   @media (max-width:700px){ .scene-copy .nw{white-space:normal;} }
+
   .curtain{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;}
   .curtain text{font-family:var(--poster); font-size:330px; letter-spacing:6px;}
   .fade-out{position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,6,13,0) 0%,#07060D 100%); opacity:0; pointer-events:none;}
-  .vignette{position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(5,2,12,.65) 100%);}
-  .stage .grain{opacity:.09; z-index:3;}
+  .vignette{position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(3,2,6,.7) 100%);}
+  .stage .grain{opacity:.08; z-index:3;}
   .scroll-cue{position:absolute; left:50%; bottom:26px; translate:-50% 0; display:flex; flex-direction:column; align-items:center; gap:10px;
-    font-family:var(--mono); font-size:11px; letter-spacing:.3em; color:#F3E9FF; z-index:4;}
+    font-family:var(--mono); font-size:11px; letter-spacing:.3em; color:#F3EFE6; z-index:4;}
   .scroll-cue i{width:1px; height:46px; background:linear-gradient(#fff,transparent); animation:cue 1.8s ease-in-out infinite; transform-origin:top;}
   @keyframes cue{0%{transform:scaleY(0);} 50%{transform:scaleY(1);} 100%{transform:scaleY(1); opacity:0;}}
   .skip{position:absolute; top:20px; right:22px; z-index:5; font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
-    color:#fff; text-decoration:none; padding:9px 14px; border-radius:999px; background:rgba(10,4,20,.45); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(8px);}
-  .skip:hover{background:rgba(255,79,139,.35);}
-  .brand{position:absolute; top:22px; left:24px; z-index:5; font-family:var(--poster); font-size:22px; letter-spacing:.06em; color:#fff; text-transform:uppercase;}
-  .brand span{color:var(--sun);}
+    color:#fff; text-decoration:none; padding:9px 14px; border-radius:999px; background:rgba(10,8,16,.5); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(8px);}
+  .skip:hover{background:var(--amber); color:#111; border-color:var(--amber);}
+  .brand{position:absolute; top:20px; left:24px; z-index:5; display:flex; align-items:center; gap:8px; font-family:var(--poster); font-size:22px; letter-spacing:.06em; color:#fff; text-transform:uppercase;}
+  .brand span{background:var(--amber); color:#111; padding:0 6px; border-radius:3px; transition:background .3s,color .3s;}
+  .brand{transition:color .3s;}
+  .stage.lit .brand{color:#111;}
+  .stage.lit .brand span{background:#111; color:var(--amber);}
+  .stage.lit .skip{color:#111; border-color:rgba(0,0,0,.35); background:rgba(255,255,255,.25);}
+  .stage.lit .scroll-cue{color:#111;}
+  .stage.lit .scroll-cue i{background:linear-gradient(#111,transparent);}
 
-  /* poster headings in the app */
+  /* app styling in the board palette */
   h1{font-family:var(--poster); font-weight:400; text-transform:uppercase; letter-spacing:.005em; line-height:.95; font-size:clamp(44px,7vw,78px);}
-  h1 .grad{background:linear-gradient(100deg,#FF4F8B,#FF8A4C,#FFC86B,#FF4F8B); background-size:250% 100%; -webkit-background-clip:text; background-clip:text;}
+  h1 .grad{background:linear-gradient(100deg,#FFE45C,#FFB627,#FFE45C); background-size:250% 100%; -webkit-background-clip:text; background-clip:text;}
   .results-head h2{font-family:var(--poster); font-weight:400; text-transform:uppercase; font-size:clamp(30px,4.6vw,44px); letter-spacing:.01em; line-height:1;}
-  .kicker{color:#FFD9E8; background:rgba(255,79,139,.1); border-color:rgba(255,79,139,.35);}
-  .doc{box-shadow:0 40px 90px -30px rgba(255,79,139,.5), inset 0 1px 0 rgba(255,255,255,.15);}
-  .doc .ln.hit{background:linear-gradient(90deg,#FF4F8B,#FFC86B); box-shadow:0 0 14px rgba(255,120,90,.6);}
-  .tab-btn.active{background:linear-gradient(135deg,rgba(255,79,139,.35),rgba(255,138,76,.2)); box-shadow:inset 0 0 0 1px rgba(255,111,174,.5);}
-  .skill-chip{color:#FFE1EC; background:linear-gradient(135deg,rgba(255,79,139,.18),rgba(255,138,76,.08)); border-color:rgba(255,111,174,.35);}
-  .rank{color:#FFB3D1; background:rgba(255,79,139,.12); border-color:rgba(255,79,139,.3);}
-  .job-card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,111,120,.13),transparent 45%);}
-  .job-card:hover{box-shadow:0 30px 70px -35px rgba(255,79,139,.55);}
-  .tailor-btn{background:rgba(255,79,139,.1); border-color:rgba(255,111,174,.4);}
-  .tailor-btn:hover{background:rgba(255,79,139,.2);}
-  .adv-draft{background:rgba(255,79,139,.07); border-color:rgba(255,111,174,.3);}
-  .copy-btn{color:var(--violet); border-color:rgba(255,111,174,.4);}
-  .drop-zone{border-color:rgba(255,111,174,.35);}
-  .drop-zone:hover, .drop-zone.drag{background:rgba(255,79,139,.08);}
+  .kicker{color:#FFE9A8; background:rgba(255,210,63,.1); border-color:rgba(255,210,63,.35);}
+  .card::before, .job-card::before{background:linear-gradient(135deg,rgba(255,210,63,.7),rgba(31,182,255,.2) 35%,transparent 60%,rgba(255,182,39,.45));}
+  .btn, .job-apply:hover, .job-card:first-child .rank{color:#141210;}
+  .btn{box-shadow:0 14px 34px -14px rgba(255,182,39,.7);}
+  .btn:hover{box-shadow:0 18px 40px -12px rgba(255,182,39,.9);}
+  .doc{box-shadow:0 40px 90px -30px rgba(255,182,39,.35), inset 0 1px 0 rgba(255,255,255,.15);}
+  .doc .ln.hit{background:linear-gradient(90deg,#FFE45C,#FFB627); box-shadow:0 0 14px rgba(255,210,63,.55);}
+  .float.f2{color:#FFE9A8;}
+  .tab-btn.active{background:rgba(255,210,63,.16); color:#FFF6D6; box-shadow:inset 0 0 0 1px rgba(255,210,63,.55);}
+  textarea:focus{border-color:rgba(255,210,63,.7); box-shadow:0 0 0 4px rgba(255,210,63,.12);}
+  .skill-chip{color:#FFF1C2; background:rgba(255,210,63,.09); border-color:rgba(255,210,63,.32);}
+  .rank{color:var(--amber); background:rgba(255,210,63,.1); border-color:rgba(255,210,63,.3);}
+  .ats-bar div{background:linear-gradient(90deg,#FFB627,#FFE45C); box-shadow:0 0 12px rgba(255,210,63,.4);}
+  .job-card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,210,63,.09),transparent 45%);}
+  .job-card:hover{box-shadow:0 30px 70px -35px rgba(255,182,39,.45);}
+  .tailor-btn{background:rgba(255,210,63,.08); border-color:rgba(255,210,63,.4);}
+  .tailor-btn:hover{background:rgba(255,210,63,.18);}
+  .adv-draft{background:rgba(255,210,63,.06); border-color:rgba(255,210,63,.3);}
+  .copy-btn{color:var(--amber); border-color:rgba(255,210,63,.4);}
+  .drop-zone{border-color:rgba(255,210,63,.35);}
+  .drop-zone:hover, .drop-zone.drag{background:rgba(255,210,63,.07);}
+  .scan-steps li.on::before{background:var(--amber); border-color:var(--amber); box-shadow:0 0 10px var(--amber);}
+  .scan-track::after{background:linear-gradient(90deg,transparent,var(--amber),#FFB627,transparent);}
+  a{color:var(--amber);}
 
-  /* scroll reveal for app sections */
   .reveal{opacity:0; transform:translateY(40px); transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);}
   .reveal.in{opacity:1; transform:none;}
 
   @media (max-width:700px){
-    .curtain text{font-size:250px;}
+    .board{--t:3.3vw;}
+    .board-head, .row{grid-template-columns:repeat(3,auto);}
+    .board-head .c-loc, .cell.loc{display:none;}
     .brand{font-size:18px;}
   }
   @media (prefers-reduced-motion: reduce){
     .intro{height:100vh; height:100svh;}
     .curtain, .scroll-cue{display:none;}
-    .scene-copy{opacity:1;}
+    .scene-copy{opacity:1;} .scrim{opacity:1;}
+    .tile.flip, .board-title .lamp{animation:none;}
     .reveal{opacity:1; transform:none; transition:none;}
   }
 </style>
@@ -521,14 +557,17 @@
 <section class="intro" id="intro" aria-label="Intro">
   <div class="stage">
     <div class="scene" id="scene">
-      <div class="sky"></div>
-      <div class="stars"></div>
-      <div class="sun" id="sun"></div>
-      <div class="haze"></div>
-      <svg class="city c1" id="city1" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <svg class="city c2" id="city2" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <svg class="city c3" id="city3" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="ground"></div>
+      <div class="ceiling"></div>
+      <div class="floor"></div>
+      <div class="board" id="board" aria-hidden="true">
+        <div class="board-top">
+          <div class="board-title"><span class="lamp"></span>NOW HIRING</div>
+          <div class="board-clock" id="boardClock">--:--</div>
+        </div>
+        <div class="board-head"><span>ROLE</span><span class="c-loc">LOCATION</span><span>FIT</span><span>STATUS</span></div>
+        <div id="boardRows"></div>
+      </div>
+      <div class="scrim" id="scrim"></div>
       <div class="scene-copy" id="sceneCopy">
         <div class="eyebrow">Live listings · ATS scoring · Resume tips</div>
         <h2><span class="nw">Find the jobs your resume</span><br><em class="nw">already fits.</em></h2>
@@ -1331,35 +1370,76 @@ matchBtn.addEventListener('click', async () => {
 <script>
 /* ============ cinematic intro ============ */
 (function(){
-  // Skyline: deterministic pseudo-random buildings so it looks the same on every visit.
-  let seed = 7;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  function skyline(svg, w, h, minH, maxH, color, windows){
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    let x = 0, out = '';
-    while(x < w){
-      const bw = 26 + rand() * 60;
-      const bh = minH + rand() * (maxH - minH);
-      const y = h - bh;
-      out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw + 1).toFixed(1)}" height="${bh.toFixed(1)}" fill="${color}"/>`;
-      if(rand() > .7) out += `<rect x="${(x + bw / 2 - 1).toFixed(1)}" y="${(y - 18 - rand() * 20).toFixed(1)}" width="2" height="40" fill="${color}"/>`;
-      if(windows){
-        for(let wy = y + 10; wy < h - 14; wy += 13){
-          for(let wx = x + 6; wx < x + bw - 8; wx += 10){
-            if(rand() > .78) out += `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="4" height="6" fill="${rand() > .5 ? '#FFC86B' : '#FF8FB8'}" opacity="${(.45 + rand() * .5).toFixed(2)}"/>`;
-          }
-        }
-      }
-      x += bw + 2 + rand() * 6;
-    }
-    svg.innerHTML = out;
-  }
-  skyline(document.getElementById('city1'), 1600, 500, 120, 330, '#3B1056', false);
-  skyline(document.getElementById('city2'), 1600, 400, 90, 290, '#1F0A35', true);
-  skyline(document.getElementById('city3'), 1600, 300, 50, 170, '#0E0520', true);
+  /* ---- split-flap "Now Hiring" board ---- */
+  const COLS = [16, 9, 4, 9];
+  const FLAP = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%-';
+  const ROLES = ['DATA ANALYST','FRONTEND DEV','PRODUCT MANAGER','UX DESIGNER','ML ENGINEER','ACCOUNT EXEC',
+    'DEVOPS ENGINEER','MARKETING LEAD','BACKEND DEV','CUSTOMER SUCCESS','QA ENGINEER','DATA SCIENTIST','HR PARTNER','SALES MANAGER'];
+  const CITIES = ['BERLIN','REMOTE','LONDON','MUNICH','AMSTERDAM','LISBON','PARIS','HAMBURG','DUBLIN','VIENNA'];
+  const STATUS = [['APPLY NOW','#3BE37F',1],['INTERVIEW','#FFD23F',1],['NEW','#4FC3FF',0],['HIRING','#F4EFE2',0],['CLOSING','#FF6B5B',1]];
+  const ROWS = 7;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const pad = (t, n) => (t + ' '.repeat(n)).slice(0, n);
+  const host = document.getElementById('boardRows');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const rows = [];
+  for(let r = 0; r < ROWS; r++){
+    const row = document.createElement('div');
+    row.className = 'row';
+    const cells = COLS.map((n, c) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell ' + ['role','loc','fit','st'][c];
+      for(let i = 0; i < n; i++){ const t = document.createElement('span'); t.className = 'tile'; t.textContent = ' '; cell.appendChild(t); }
+      row.appendChild(cell);
+      return cell;
+    });
+    host.appendChild(row);
+    rows.push({ row, cells });
+  }
+
+  function flipTo(tile, ch, delay){
+    if(reduce){ tile.textContent = ch; return; }
+    let steps = 3 + Math.floor(Math.random() * 9);
+    setTimeout(function tick(){
+      tile.classList.remove('flip'); void tile.offsetWidth; tile.classList.add('flip');
+      tile.textContent = steps-- > 0 ? FLAP[Math.floor(Math.random() * FLAP.length)] : ch;
+      if(steps >= 0) setTimeout(tick, 55);
+    }, delay);
+  }
+  function setRow(r, delay){
+    const st = pick(STATUS);
+    const fit = (st[0] === 'CLOSING' ? 55 : 68) + Math.floor(Math.random() * 30);
+    const vals = [pick(ROLES), pick(CITIES), fit + '%', st[0]];
+    rows[r].row.classList.toggle('go', !!st[2]);
+    rows[r].cells[3].style.setProperty('--st', st[1]);
+    vals.forEach((v, c) => {
+      const text = c === 2 ? (' '.repeat(COLS[2]) + v).slice(-COLS[2]) : pad(v, COLS[c]);
+      [...rows[r].cells[c].children].forEach((tile, i) => {
+        if(tile.textContent !== text[i]) flipTo(tile, text[i], delay + i * 18 + c * 40);
+      });
+    });
+  }
+  rows.forEach((_, r) => setRow(r, 300 + r * 160));
+  if(!reduce) setInterval(() => setRow(Math.floor(Math.random() * ROWS), 0), 2600);
+
+  const clock = document.getElementById('boardClock');
+  const tickClock = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* ---- scroll choreography ---- */
   const intro = document.getElementById('intro');
   const curtain = document.getElementById('curtain');
+  const stage = intro.querySelector('.stage');
+  const board = document.getElementById('board');
+  const scrim = document.getElementById('scrim');
+  const copy = document.getElementById('sceneCopy');
+  const fadeOut = document.getElementById('fadeOut');
+  const cue = document.getElementById('scrollCue');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+
   let curtainText, cx = 800, cy = 470;
   // Landscape: one line. Portrait (phones): "JOB" stacked over "MATCH" so the title isn't cropped.
   function buildCurtain(){
@@ -1372,40 +1452,30 @@ matchBtn.addEventListener('click', async () => {
     curtain.setAttribute('viewBox', `0 0 ${W} ${H}`);
     curtain.innerHTML = `<defs><mask id="curtainMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
       <rect width="${W}" height="${H}" fill="#fff"/><g id="curtainText">${words}</g></mask></defs>
-      <rect width="${W}" height="${H}" fill="#07060D" mask="url(#curtainMask)"/>`;
+      <rect width="${W}" height="${H}" fill="#FFD23F" mask="url(#curtainMask)"/>`;
     curtainText = document.getElementById('curtainText');
   }
   buildCurtain();
-  const sun = document.getElementById('sun');
-  const c1 = document.getElementById('city1'), c2 = document.getElementById('city2'), c3 = document.getElementById('city3');
-  const copy = document.getElementById('sceneCopy');
-  const fadeOut = document.getElementById('fadeOut');
-  const cue = document.getElementById('scrollCue');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const seg = (p, a, b) => clamp((p - a) / (b - a));
-  const ease = t => 1 - Math.pow(1 - t, 3);
 
   function frame(){
     const total = intro.offsetHeight - window.innerHeight;
     const p = total > 0 ? clamp(-intro.getBoundingClientRect().top / total) : 1;
-    // 1) Title cut-out zooms until the scene fills the screen.
+    // 1) Title cut-out zooms until the board fills the screen.
     const z = seg(p, 0, .38);
     const scale = Math.pow(36, z * z);
     curtainText.setAttribute('transform', `translate(${cx} ${cy}) scale(${scale.toFixed(3)}) translate(${-cx} ${-cy})`);
     curtain.style.opacity = String(1 - seg(p, .3, .4));
+    stage.classList.toggle('lit', p < .2);
     cue.style.opacity = String(1 - seg(p, 0, .06));
-    // 2) Parallax: the camera pushes in on the city while the sun sinks.
+    // 2) Camera pushes in on the board as it tilts upright.
     const push = ease(seg(p, 0, .9));
-    c1.style.transform = `translateY(${(push * 6).toFixed(2)}%) scale(${(1 + push * .06).toFixed(3)})`;
-    c2.style.transform = `translateY(${(push * 10).toFixed(2)}%) scale(${(1 + push * .12).toFixed(3)})`;
-    c3.style.transform = `translateY(${(push * 16).toFixed(2)}%) scale(${(1 + push * .22).toFixed(3)})`;
-    sun.style.transform = `translateY(${(push * 22).toFixed(2)}%) scale(${(1 + push * .1).toFixed(3)})`;
-    // 3) Headline rises in, then everything fades into the app.
-    const t = ease(seg(p, .36, .6));
-    copy.style.opacity = String(t * (1 - seg(p, .82, .95)));
-    copy.style.transform = `translateY(${((1 - t) * 60).toFixed(1)}px) scale(${(.92 + t * .08).toFixed(3)})`;
-    fadeOut.style.opacity = String(seg(p, .78, 1));
+    board.style.transform = `rotateX(${(16 - push * 16).toFixed(2)}deg) scale(${(.9 + push * .22).toFixed(3)})`;
+    // 3) Headline lands over a dimmed board, then everything fades into the app.
+    const t = ease(seg(p, .4, .62));
+    scrim.style.opacity = String(t);
+    copy.style.opacity = String(t * (1 - seg(p, .84, .96)));
+    copy.style.transform = `translateY(${((1 - t) * 50).toFixed(1)}px) scale(${(.92 + t * .08).toFixed(3)})`;
+    fadeOut.style.opacity = String(seg(p, .8, 1));
   }
   if(!reduce){
     let ticking = false;
