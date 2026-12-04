@@ -181,6 +181,14 @@
   .drop-zone input{display:none;}
   .file-chip{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-family:var(--mono); font-size:12px; background:rgba(61,245,166,.08); border:1px solid rgba(61,245,166,.4); color:var(--green); padding:6px 10px; border-radius:8px;}
   .file-chip button{background:none; border:none; color:var(--muted); cursor:pointer; font-size:14px;}
+  .region{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:18px;}
+  .region-l{font-family:var(--ui); font-weight:700; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .region .tabs{margin-bottom:0; flex-wrap:wrap;}
+  .region .tab-btn{min-height:40px;}
+  .region-note{flex-basis:100%; font-size:13px; color:var(--muted); margin:0;}
+  .src{color:var(--muted); text-decoration:underline; text-decoration-color:rgba(164,155,200,.4); text-underline-offset:2px;}
+  .src:hover{color:var(--cyan);}
+  .src-line{font-size:13px; color:var(--muted); margin:-6px 0 14px;}
   .cta-row{display:flex; align-items:center; gap:14px; margin-top:18px; flex-wrap:wrap;}
   .btn{position:relative; overflow:hidden; font-family:var(--display); font-weight:700; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#0B0620; background:var(--cyan); border:none; cursor:pointer; padding:15px 26px;
     clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); box-shadow:0 0 30px rgba(44,241,245,.5); transition:filter .2s;}
@@ -352,7 +360,12 @@
   .arena::before{content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(169,123,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(169,123,255,.12) 1px,transparent 1px); background-size:30px 30px;}
   .arena .tgt{position:absolute; font-family:var(--ui); font-weight:700; font-size:17px; padding:7px 13px; border-radius:8px; cursor:crosshair; animation:spawn .25s cubic-bezier(.2,1.4,.4,1); color:var(--text); border:1px solid rgba(169,123,255,.6); background:rgba(124,58,237,.3); box-shadow:0 0 14px rgba(124,58,237,.5); white-space:nowrap;}
   @keyframes spawn{from{transform:scale(.3); opacity:0;}}
-  .arena .tgt.hit{animation:hit .35s forwards;}
+  .arena .tgt{transition:opacity .25s, transform .25s; touch-action:manipulation;}
+  .arena .tgt::after{content:''; position:absolute; left:8px; right:8px; bottom:3px; height:2px; border-radius:2px; background:rgba(255,255,255,.45); transform-origin:left; animation:life var(--life,1.9s) linear forwards;}
+  @keyframes life{to{transform:scaleX(0);}}
+  .arena .tgt.gone{opacity:0; transform:scale(.85); pointer-events:none;}
+  .arena .tgt.hit{animation:hit .35s forwards; pointer-events:none;}
+  .arena .tgt.hit::after{display:none;}
   @keyframes hit{to{transform:scale(1.5); opacity:0;}}
   .arena .fx{position:absolute; font-family:var(--display); font-weight:900; font-size:16px; pointer-events:none; animation:fxup .8s forwards;}
   @keyframes fxup{to{transform:translateY(-40px); opacity:0;}}
@@ -535,6 +548,15 @@
         </div>
         <div id="fileChipHost"></div>
       </div>
+      <div class="region">
+        <span class="region-l" id="regionLabel">Quest region</span>
+        <div class="tabs" role="group" aria-labelledby="regionLabel">
+          <button class="tab-btn region-btn" data-region="au" aria-pressed="true">Australia</button>
+          <button class="tab-btn region-btn" data-region="eu" aria-pressed="false">Europe &amp; remote</button>
+          <button class="tab-btn region-btn" data-region="all" aria-pressed="false">Everywhere</button>
+        </div>
+        <p class="region-note" id="regionNote"></p>
+      </div>
       <div class="cta-row">
         <button class="btn" id="matchBtn">▶ Scan &amp; find quests</button>
         <span class="xp-hint">+20 XP per scan</span>
@@ -559,8 +581,8 @@
           <span class="word w-good" style="left:34%; top:56%; animation-delay:-2s">Reduced costs 30%</span>
           <span class="word w-bad" style="left:66%; top:62%; animation-delay:-.5s">Responsible for</span>
         </div>
-        <h3>Buzzword Blaster</h3>
-        <p>Zap the strong, results-driven phrases. Dodge the clichés and weak wording. 30 seconds, 3 shields.</p>
+        <h3>Power Words</h3>
+        <p>Tap the strong, results-driven phrases. Dodge the clichés and weak wording. 30 seconds, 3 shields.</p>
         <div class="game-meta"><span class="best" id="bestBlaster">BEST: —</span><button class="btn" data-game="blaster">▶ Play</button></div>
       </div>
       <div class="holo game-card">
@@ -575,8 +597,8 @@
   </section>
 
   <footer class="foot reveal" id="privacy">
-    <b>How this works:</b> your resume is scanned in your browser against a dictionary of ~170 skills and job titles, including common alternate spellings. Live listings come from Arbeitnow's free public job board API. Each quest's fit % is the share of the skills that posting mentions which your resume also shows. The ATS score is an estimate: 50 points for keyword match, 10 for job-title match and 40 for resume format. PDFs are read locally with pdf.js. <b>Your resume never leaves your browser.</b> Game progress (XP, achievements, your quest log) is saved only in this browser's local storage, and your resume text is never stored.<br/><br/>
-    Heads up: Arbeitnow's listings skew toward tech/data roles based in Europe or fully remote, so match quality will vary depending on your field and location.
+    <b>How this works:</b> your resume is scanned in your browser against a dictionary of ~170 skills and job titles, including common alternate spellings. Live listings come from free public job APIs: <a href="https://jobicy.com" target="_blank" rel="noopener noreferrer">Jobicy</a> (remote roles open to people in Australia), <a href="https://www.arbeitnow.com" target="_blank" rel="noopener noreferrer">Arbeitnow</a> (Europe and remote), and <a href="https://www.adzuna.com.au" target="_blank" rel="noopener noreferrer">Adzuna</a> (on-site Australian roles) when an Adzuna key is set. Every quest links to its original posting. Each quest's fit % is the share of the skills that posting mentions which your resume also shows. The ATS score is an estimate: 50 points for keyword match, 10 for job-title match and 40 for resume format. PDFs are read locally with pdf.js. <b>Your resume never leaves your browser.</b> Game progress (XP, achievements, your quest log) is saved only in this browser's local storage, and your resume text is never stored.<br/><br/>
+    Heads up: the free sources lean toward tech, data and business roles, so match quality varies by field. The Australia region shows remote roles open to Australian residents; on-site jobs in Sydney, Melbourne and other cities appear once Adzuna is switched on.
   </footer>
 </main>
 
@@ -962,7 +984,7 @@ fileInput.addEventListener('change', (e) => { if(e.target.files[0]) handleFile(e
 dropZone.addEventListener('drop', (e) => { if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
 
 /* ============ tabs ============ */
-const tabBtns = document.querySelectorAll('.tab-btn');
+const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
 const pastePanel = document.getElementById('paste-panel');
 const uploadPanel = document.getElementById('upload-panel');
 tabBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -973,19 +995,102 @@ tabBtns.forEach(btn => btn.addEventListener('click', () => {
 }));
 
 /* ============ job fetching ============ */
-let jobsCache = null; // { at, jobs }
-async function fetchJobs(maxPages){
-  if(jobsCache && Date.now() - jobsCache.at < 10 * 60 * 1000) return jobsCache.jobs;
+/* Adzuna has on-site Australian jobs but needs a free key from https://developer.adzuna.com.
+   Keys in a public page are visible to anyone, so use a free-tier key only. Leave blank to skip Adzuna. */
+const ADZUNA = { id: '', key: '' };
+
+const SOURCES = {
+  jobicy:   { name: 'Jobicy',   home: 'https://jobicy.com' },
+  arbeitnow:{ name: 'Arbeitnow', home: 'https://www.arbeitnow.com' },
+  adzuna:   { name: 'Adzuna',   home: 'https://www.adzuna.com.au' }
+};
+const REGIONS = {
+  au:  { sources: ['jobicy', 'adzuna'], note: 'Remote roles open to people in Australia, plus on-site Australian jobs when Adzuna is on.' },
+  eu:  { sources: ['arbeitnow'], note: 'Mostly Europe-based and fully remote roles.' },
+  all: { sources: ['jobicy', 'adzuna', 'arbeitnow'], note: 'Every source combined.' }
+};
+const plain = (t) => htmlToText(t).replace(/\s+/g, ' ').trim();
+
+async function getJson(url){
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if(!res.ok) throw new Error('status ' + res.status);
+  return res.json();
+}
+
+async function fromJobicy(){
+  // Australia-eligible remote roles. Jobicy's geo filter also returns "Anywhere" roles, which Australians can take too.
+  let all = [], cursor = '';
+  for(let i = 0; i < 3; i++){
+    const json = await getJson('https://jobicy.com/api/jobs?count=100&geo=australia' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''));
+    const jobs = Array.isArray(json.jobs) ? json.jobs : [];
+    all = all.concat(jobs);
+    if(!json.hasMore || !json.nextCursor || !jobs.length) break;
+    cursor = json.nextCursor;
+  }
+  return all.map(j => {
+    const geo = plain(j.jobGeo || '').replace(/\s*,\s*/g, ', ');
+    return {
+      slug: 'jobicy-' + j.id,
+      title: plain(j.jobTitle), company_name: plain(j.companyName),
+      location: 'Remote · ' + (geo && geo !== 'Anywhere' ? geo : 'Anywhere'), remote: true,
+      tags: [].concat(j.jobIndustry || [], j.jobType || [], j.jobLevel && j.jobLevel !== 'Any' ? [j.jobLevel] : []).map(plain),
+      description: j.jobDescription || j.jobExcerpt || '', url: j.url, created_at: j.pubDate,
+      source: 'jobicy', _au: /australia/i.test(geo)
+    };
+  });
+}
+
+async function fromAdzuna(){
+  if(!ADZUNA.id || !ADZUNA.key) return [];
   let all = [];
-  for(let p = 1; p <= maxPages; p++){
-    const res = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${p}`);
-    if(!res.ok){ if(all.length) break; throw new Error('API responded with status ' + res.status); }
-    const json = await res.json();
+  for(let p = 1; p <= 2; p++){
+    const json = await getJson(`https://api.adzuna.com/v1/api/jobs/au/search/${p}?app_id=${encodeURIComponent(ADZUNA.id)}&app_key=${encodeURIComponent(ADZUNA.key)}&results_per_page=50&max_days_old=30&content-type=application/json`);
+    const jobs = Array.isArray(json.results) ? json.results : [];
+    all = all.concat(jobs);
+    if(jobs.length < 50) break;
+  }
+  return all.map(j => ({
+    slug: 'adzuna-' + j.id,
+    title: plain(j.title), company_name: plain(j.company && j.company.display_name),
+    location: plain(j.location && j.location.display_name) || 'Australia', remote: false,
+    tags: [j.category && j.category.label, j.contract_time && j.contract_time.replace('_', '-')].filter(Boolean).map(plain),
+    description: j.description || '', url: j.redirect_url, created_at: j.created,
+    source: 'adzuna', _au: true
+  }));
+}
+
+async function fromArbeitnow(){
+  let all = [];
+  for(let p = 1; p <= 3; p++){
+    const json = await getJson(`https://www.arbeitnow.com/api/job-board-api?page=${p}`);
     if(!json.data || !json.data.length) break;
     all = all.concat(json.data);
     if(json.data.length < 50) break;
   }
-  jobsCache = { at: Date.now(), jobs: all };
+  return all.map(j => Object.assign({}, j, { source: 'arbeitnow' }));
+}
+
+const FETCHERS = { jobicy: fromJobicy, adzuna: fromAdzuna, arbeitnow: fromArbeitnow };
+const sourceCache = {}; // name -> { at, jobs }
+let lastSourceCounts = {};
+
+async function fetchJobs(region){
+  const names = (REGIONS[region] || REGIONS.au).sources.filter(n => n !== 'adzuna' || (ADZUNA.id && ADZUNA.key));
+  const results = await Promise.allSettled(names.map(async name => {
+    const c = sourceCache[name];
+    if(c && Date.now() - c.at < 10 * 60 * 1000) return c.jobs;
+    const jobs = await FETCHERS[name]();
+    sourceCache[name] = { at: Date.now(), jobs };
+    return jobs;
+  }));
+  lastSourceCounts = {};
+  const seen = new Set(), all = [];
+  results.forEach((r, i) => {
+    if(r.status !== 'fulfilled') return;
+    lastSourceCounts[names[i]] = r.value.length;
+    for(const j of r.value){ const k = jobKey(j); if(!seen.has(k)){ seen.add(k); all.push(j); } }
+  });
+  if(!results.some(r => r.status === 'fulfilled')) throw new Error('every job source failed');
   return all;
 }
 
@@ -1010,7 +1115,7 @@ function scoreJobs(jobs, resumeSkills){
     const titleHits = matched.filter(s => titleSkills.includes(s)).length;
     const tagHits = matched.filter(s => tagSkills.includes(s)).length;
     const depth = Math.min(1, weightOf(matched) / 12);
-    const rank = coverage * 0.6 + depth * 0.25 + Math.min(titleHits, 2) * 0.05 + Math.min(tagHits, 3) * 0.02;
+    const rank = coverage * 0.6 + depth * 0.25 + Math.min(titleHits, 2) * 0.05 + Math.min(tagHits, 3) * 0.02 + (job._au ? 0.03 : 0);
     scored.push(Object.assign({}, job, {
       _percent: Math.round(coverage * 100), _rank: rank, _matched: matched, _missing: missing,
       _jobSkills: jobSkills, _titleSkills: titleSkills, _desc: descText
@@ -1194,7 +1299,7 @@ function jobCard(job, idx){
         <div class="job-head">
           <span class="rank">QUEST ${String(idx + 1).padStart(2, '0')}</span><span class="reward">+50 XP</span>
           <h3 class="job-title"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(job.title || 'Untitled role')}</a></h3>
-          <div class="job-meta">${esc(job.company_name || 'Unknown company')}<span class="dot">·</span>${esc(loc)}${remote}${ago ? `<span class="dot">·</span>${esc(ago)}` : ''}</div>
+          <div class="job-meta">${esc(job.company_name || 'Unknown company')}<span class="dot">·</span>${esc(loc)}${remote}${ago ? `<span class="dot">·</span>${esc(ago)}` : ''}${SOURCES[job.source] ? `<span class="dot">·</span><a class="src" href="${esc(SOURCES[job.source].home)}" target="_blank" rel="noopener noreferrer">via ${esc(SOURCES[job.source].name)}</a>` : ''}</div>
         </div>
         <div class="gauges">
           <div class="gauge-wrap" title="Share of the skills this posting mentions that also appear in your resume (specific skills count more than soft skills)">
@@ -1236,6 +1341,7 @@ function renderResults(){
       <h2>Quest board</h2>
       <span class="count">${top.length} of ${currentRanked.length} quests unlocked</span>
     </div>
+    <p class="src-line">Searched ${Object.entries(lastSourceCounts).map(([n, c]) => `${c} listings from <a class="src" href="${esc(SOURCES[n].home)}" target="_blank" rel="noopener noreferrer">${esc(SOURCES[n].name)}</a>`).join(', ') || 'no sources'}.</p>
     <div class="job-list">${top.map(jobCard).join('')}</div>
     ${shownCount < currentRanked.length ? `<div class="more-row"><button class="ghost-btn" id="moreBtn">Load more quests</button></div>` : ''}`;
 }
@@ -1305,10 +1411,27 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 /* ============ main flow ============ */
 const matchBtn = document.getElementById('matchBtn');
 const statusArea = document.getElementById('statusArea');
+let region = 'au';
+try{ const r = localStorage.getItem('jobquest.region'); if(REGIONS[r]) region = r; } catch(e){}
+function showRegion(){
+  document.querySelectorAll('.region-btn').forEach(b => {
+    const on = b.dataset.region === region;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.getElementById('regionNote').textContent = REGIONS[region].note +
+    (region !== 'eu' && !(ADZUNA.id && ADZUNA.key) ? ' On-site Australian jobs (Adzuna) are not switched on yet.' : '');
+}
+document.querySelectorAll('.region-btn').forEach(b => b.addEventListener('click', () => {
+  region = b.dataset.region;
+  try{ localStorage.setItem('jobquest.region', region); } catch(e){}
+  showRegion();
+}));
+showRegion();
 const resumeTextEl = document.getElementById('resumeText');
 
 function getActiveResumeText(){
-  const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+  const activeTab = document.querySelector('.tab-btn[data-tab].active').dataset.tab;
   if(activeTab === 'paste') return resumeTextEl.value.trim();
   return uploadedFileText.trim();
 }
@@ -1334,7 +1457,7 @@ matchBtn.addEventListener('click', async () => {
 
   if(!skills.some(s => HARD_GROUPS.has(SKILL_INFO.get(s).group))){
     stopScan();
-    emit('scan', { format: currentFormat.score, skills: skills.length, hash: hashText(text), best: 0, matches: 0, source: document.querySelector('.tab-btn.active').dataset.tab });
+    emit('scan', { format: currentFormat.score, skills: skills.length, hash: hashText(text), best: 0, matches: 0, source: document.querySelector('.tab-btn[data-tab].active').dataset.tab });
     document.getElementById('resultsHost').innerHTML = `<div class="empty-state">We couldn't detect any specific skills (tools, technologies or business areas) in that text. Try pasting a more detailed resume.</div>`;
     matchBtn.disabled = false;
     return;
@@ -1342,16 +1465,16 @@ matchBtn.addEventListener('click', async () => {
 
   try{
     // Keep the scan animation on screen briefly even when listings come from cache.
-    const [jobs] = await Promise.all([fetchJobs(3), sleep(1400)]);
+    const [jobs] = await Promise.all([fetchJobs(region), sleep(1400)]);
     currentRanked = scoreJobs(jobs, skills);
     shownCount = PAGE_SIZE;
     animateFrom = 0;
     stopScan();
     renderResults();
-    emit('scan', { format: currentFormat.score, skills: skills.length, hash: hashText(text), best: currentRanked.reduce((m, j) => Math.max(m, j._percent), 0), matches: currentRanked.length, source: document.querySelector('.tab-btn.active').dataset.tab });
+    emit('scan', { format: currentFormat.score, skills: skills.length, hash: hashText(text), best: currentRanked.reduce((m, j) => Math.max(m, j._percent), 0), matches: currentRanked.length, source: document.querySelector('.tab-btn[data-tab].active').dataset.tab });
   } catch(err){
     clearInterval(scanTimer);
-    statusArea.innerHTML = `<div class="error-box"><b>Couldn't load live listings.</b> The job board API might be temporarily unavailable, or your network/browser is blocking the request. Please try again in a moment.</div>`;
+    statusArea.innerHTML = `<div class="error-box"><b>Couldn't load live listings.</b> The job sources might be temporarily unavailable, or your network/browser is blocking the request. Please try again in a moment.</div>`;
   } finally {
     matchBtn.disabled = false;
   }
@@ -1384,7 +1507,7 @@ const JQ = (function(){
     { id:'interview', icon:'🚪', name:'Through the Gates',    desc:'Move an application to Interview',                  xp:150 },
     { id:'offer',     icon:'👑', name:'Legendary Loot',       desc:'Land an offer',                                     xp:500 },
     { id:'respawn',   icon:'💫', name:'Respawn',              desc:'Log a rejection and keep going. It happens to everyone.', xp:50 },
-    { id:'blaster15', icon:'⚡', name:'Buzzword Slayer',      desc:'Score 15+ in Buzzword Blaster',                     xp:100 },
+    { id:'blaster15', icon:'⚡', name:'Wordsmith',            desc:'Score 15+ in Power Words',                     xp:100 },
     { id:'boss',      icon:'🏆', name:'Interview Champion',   desc:'Defeat the Interview Boss',                         xp:150 },
     { id:'streak3',   icon:'🔥', name:'Daily Grind',          desc:'Visit 3 days in a row',                             xp:100 }
   ];
@@ -1572,11 +1695,11 @@ const JQ = (function(){
     function stop(){ timers.forEach(t => { clearTimeout(t); clearInterval(t); }); timers = []; }
     const shuffle = (a) => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-    /* ----- Buzzword Blaster ----- */
+    /* ----- Power Words ----- */
     const GOOD = ['Led a team of 6','Built','Launched','Reduced costs 30%','Increased sales 25%','Automated','Designed','Negotiated','Mentored','Delivered','Optimized','Shipped','Grew users 2x','Resolved 40 tickets/week','Streamlined','Cut load time 50%','Won'];
     const BAD = ['Responsible for','Helped with','Worked on','Synergy','Team player','Hard worker','Go-getter','Duties included','Detail-oriented','Think outside the box','Rockstar ninja','Assisted in','Results-driven','Self-starter'];
     function blaster(){
-      $('gameTitle').textContent = 'Buzzword Blaster';
+      $('gameTitle').textContent = 'Power Words';
       $('gameBody').innerHTML = `<div class="game-hud"><span>SCORE <b id="bbScore">0</b></span><span>TIME <b id="bbTime">30</b></span><span class="hearts" id="bbLives">♥♥♥</span></div>
         <div class="arena" id="arena"><div class="center-msg" id="bbMsg"><div><h4>READY?</h4><p>Click the <b style="color:var(--green)">strong, specific</b> phrases recruiters love. Avoid the <b style="color:var(--coral)">clichés and weak wording</b>: each one costs a shield.</p><button class="btn" id="bbGo">▶ Start</button></div></div></div>`;
       $('bbGo').onclick = run;
@@ -1589,35 +1712,52 @@ const JQ = (function(){
           arena.querySelectorAll('.tgt').forEach(t => t.remove());
           const best = score > st.bestBlaster; if(best){ st.bestBlaster = score; save(); }
           const xp = Math.max(5, score * 4);
-          arena.insertAdjacentHTML('beforeend', `<div class="center-msg"><div><h4>${lives > 0 ? 'TIME!' : 'SHIELDS DOWN'}</h4><p>Score <b style="color:var(--cyan)">${score}</b>${best ? ' · new best!' : ''}. Strong bullets start with an action verb and end with a result.</p><button class="btn" id="bbAgain">↻ Play again</button></div></div>`);
+          arena.insertAdjacentHTML('beforeend', `<div class="center-msg"><div><h4>${lives > 0 ? 'TIME!' : 'SHIELDS DOWN'}</h4><p>Score <b style="color:var(--cyan)">${score}</b>${best ? ' (new best!)' : ''}. Strong bullets start with an action verb and end with a result.</p><button class="btn" id="bbAgain">↻ Play again</button></div></div>`);
           $('bbAgain').onclick = blaster;
-          addXP(xp, 'Buzzword Blaster · ' + score + ' pts');
+          addXP(xp, 'Power Words · ' + score + ' pts');
           if(score >= 15) unlock('blaster15');
           renderHUD();
         };
         every(() => { time--; $('bbTime').textContent = time; if(time <= 0) end(); }, 1000);
+        // A 2-column x 5-row grid of lanes: each phrase takes a free lane, so none overlap.
+        const COLS = 2, ROWS = 5, LIFE = 1900;
+        const busy = new Set();
         every(() => {
           if(over) return;
+          const free = [];
+          for(let i = 0; i < COLS * ROWS; i++) if(!busy.has(i)) free.push(i);
+          if(!free.length) return;
+          const slot = free[Math.floor(Math.random() * free.length)];
+          busy.add(slot);
           const good = Math.random() < .58;
           const el = document.createElement('button');
           el.className = 'tgt'; el.type = 'button';
+          el.style.setProperty('--life', LIFE + 'ms');
           el.textContent = good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD[Math.floor(Math.random() * BAD.length)];
-          el.style.left = (4 + Math.random() * 66) + '%'; el.style.top = (6 + Math.random() * 78) + '%';
+          el.style.visibility = 'hidden';
+          arena.appendChild(el);
+          // Place it inside its lane, clamped so it never spills past the arena's edges.
+          const W = arena.clientWidth, H = arena.clientHeight, cw = W / COLS, rh = H / ROWS;
+          const col = slot % COLS, row = Math.floor(slot / COLS);
+          const x = Math.max(6, Math.min(W - el.offsetWidth - 6, col * cw + Math.random() * Math.max(0, cw - el.offsetWidth - 12) + 6));
+          const y = Math.max(6, Math.min(H - el.offsetHeight - 6, row * rh + (rh - el.offsetHeight) / 2));
+          el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.visibility = '';
+          let done = false;
+          const release = (ms) => { if(done) return; done = true; later(() => { el.remove(); busy.delete(slot); }, ms); };
           el.onclick = () => {
-            if(over || el.classList.contains('hit')) return;
+            if(over || done) return;
             el.classList.add('hit');
             const fx = document.createElement('div'); fx.className = 'fx';
-            fx.style.left = el.style.left; fx.style.top = el.style.top;
+            fx.style.left = x + 'px'; fx.style.top = y + 'px';
             if(good){ score++; fx.textContent = '+1'; fx.style.color = 'var(--green)'; sfx.hit(); }
             else { lives--; fx.textContent = 'WEAK!'; fx.style.color = 'var(--coral)'; sfx.bad(); }
-            arena.appendChild(fx); setTimeout(() => fx.remove(), 800);
+            arena.appendChild(fx); later(() => fx.remove(), 800);
             $('bbScore').textContent = score; $('bbLives').textContent = '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(3 - Math.max(0, lives));
-            setTimeout(() => el.remove(), 350);
+            release(350);
             if(lives <= 0) end();
           };
-          arena.appendChild(el);
-          later(() => el.remove(), 1700);
-        }, 620);
+          later(() => { if(!done){ el.classList.add('gone'); release(260); } }, LIFE);
+        }, 560);
       }
     }
 
