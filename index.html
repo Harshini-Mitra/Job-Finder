@@ -163,6 +163,38 @@
 
   .empty-state{text-align:center; padding:40px 20px; color:var(--muted); font-size:13.5px;}
 
+  .skill-chip.missing{color:var(--coral); background:rgba(255,107,74,0.08); border-color:rgba(255,107,74,0.35);}
+  .job-tag.missing{color:var(--coral); border-color:rgba(255,107,74,0.3); border-style:dashed;}
+  .job-head{min-width:0;}
+  .job-why{font-size:12.5px; color:var(--muted); margin-top:10px;}
+  .job-why b{color:var(--text);}
+  .job-actions{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px;}
+  .job-actions .job-apply{margin-top:0;}
+  .tailor-btn{
+    font-family:var(--head); font-weight:700; font-size:12.5px; color:var(--text);
+    background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.4); border-radius:8px; padding:7px 12px; cursor:pointer;
+  }
+  .tailor-btn:hover{border-color:var(--violet);}
+  .tailor-btn:focus-visible{outline:2px solid var(--violet); outline-offset:2px;}
+  .advice{margin-top:14px; padding:16px; background:var(--panel-2); border:1px solid var(--line); border-radius:10px;}
+  .adv-sec + .adv-sec{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .adv-sec h4{font-family:var(--head); font-size:13.5px; margin:0 0 6px;}
+  .adv-note{font-size:12.5px; color:var(--muted); margin:0 0 8px; line-height:1.55;}
+  .adv-note b{color:var(--text);}
+  .adv-order{margin:0; padding-left:20px; font-size:13px; line-height:1.8;}
+  .adv-order li.miss{color:var(--muted);}
+  .tag-miss{font-size:10.5px; color:var(--coral); border:1px solid rgba(255,107,74,0.35); border-radius:5px; padding:1px 6px; margin-left:6px;}
+  .adv-draft{display:flex; gap:10px; align-items:flex-start; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; font-size:13px; line-height:1.55;}
+  .adv-draft span{flex:1;}
+  .copy-btn{flex:0 0 auto; font-size:11.5px; font-family:var(--head); font-weight:700; color:var(--violet); background:none; border:1px solid rgba(139,92,246,0.4); border-radius:6px; padding:4px 9px; cursor:pointer;}
+  .adv-list{margin:0; padding-left:18px; font-size:13px; line-height:1.6;}
+  .adv-list > li + li{margin-top:8px;}
+  .adv-quotes{margin:6px 0 0; padding-left:16px; color:var(--muted); font-size:12.5px; font-style:italic;}
+  .health-row{display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:12.5px; color:var(--muted);}
+  .health-row b{color:var(--text); font-weight:600;}
+  .more-row{text-align:center; margin-top:16px;}
+  .file-chip .spinner{width:12px; height:12px;}
+
   footer.foot{
     margin-top:50px; padding-top:20px; border-top:1px solid var(--line);
     font-size:12px; color:var(--muted); line-height:1.7;
@@ -182,7 +214,7 @@
   <header class="hero">
     <span class="kicker">● Live job matching</span>
     <h1>Resume <span>↔</span> Job Matcher</h1>
-    <p class="sub">Paste or upload a resume and get it instantly ranked against live job listings pulled from a public job board — built to show how keyword-matching actually works, end to end.</p>
+    <p class="sub">Paste or upload a resume and get it instantly ranked against live job listings pulled from a public job board, then get specific tips on restructuring your resume for each role.</p>
     <div class="privacy-note">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       Runs entirely in your browser — your resume is never uploaded or stored anywhere.
@@ -200,11 +232,11 @@
     </div>
 
     <div id="upload-panel" style="display:none;">
-      <div class="drop-zone" id="dropZone">
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload resume file">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-        <div class="dz-title">Drop a .docx or .txt file, or click to browse</div>
-        <div class="dz-sub">PDF? Just open it and paste the text into the "Paste text" tab instead.</div>
-        <input type="file" id="fileInput" accept=".txt,.docx" />
+        <div class="dz-title">Drop a .pdf, .docx or .txt file, or click to browse</div>
+        <div class="dz-sub">Read right here in your browser. Scanned (image-only) PDFs won't work, so paste the text for those.</div>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt" />
       </div>
       <div id="fileChipHost"></div>
     </div>
@@ -221,7 +253,7 @@
   <div id="resultsHost"></div>
 
   <footer class="foot">
-    <b>How this works:</b> your resume text is scanned client-side against a ~150-term skill/role dictionary. Live listings are pulled from Arbeitnow's free public job board API (no key needed). Each listing's match % is the share of your detected skills found in that job's title, tags or description — title and tag matches count more heavily when ranking order. No AI or external processing is involved, and nothing you paste or upload ever leaves your browser.<br/><br/>
+    <b>How this works:</b> your resume is scanned in your browser against a dictionary of ~170 skills and job titles, including common alternate spellings (e.g. JS → JavaScript, k8s → Kubernetes). Live listings come from Arbeitnow's free public job board API (no key needed). Each listing's fit % is the share of the skills <i>that posting</i> mentions which your resume also shows. Specific tools and technologies count 3×, business skills 2×, and soft skills 1×. Tailoring tips are rule-based checks on your resume's sections, bullets and wording, compared against that posting. No AI or external processing is involved. PDFs are read locally with pdf.js, and nothing you paste or upload ever leaves your browser.<br/><br/>
     Heads up: Arbeitnow's listings skew toward tech/data roles based in Europe or fully remote, so match quality will vary depending on your field and location.
   </footer>
 
@@ -251,46 +283,167 @@ return this.parent.children[i-1]},XMLNode.prototype.next=function(){var i;if(i=t
 
 </script>
 <script>
-/* ============ skill dictionary ============ */
-const SKILL_DICTIONARY = [
-  // tech / programming
-  "python","javascript","typescript","java","c++","c#","sql","nosql","mongodb","postgresql","mysql",
-  "react","angular","vue","node.js","django","flask","aws","azure","gcp","docker","kubernetes","git",
-  "linux","api","rest","graphql","html","css","machine learning","deep learning","data science",
-  "data analysis","data engineering","etl","pandas","numpy","tensorflow","pytorch","tableau","power bi",
-  "excel","vba","r","scala","golang","php","ruby","swift","kotlin","devops","ci/cd","agile","scrum",
-  "jira","confluence","figma","ux","ui","product management","qa","testing","automation",
-  "cloud computing","cybersecurity","blockchain","ios","android","salesforce","sap","erp","crm",
-  "quicksight","redshift","pdfplumber","looker","snowflake","databricks","spark","airflow",
-  // business / client-facing
-  "client success","account management","business development","sales","negotiation",
-  "stakeholder management","customer support","customer service","project management","marketing",
-  "seo","content marketing","social media","communications","hr","recruitment","finance","accounting",
-  "operations","supply chain","logistics","consulting","strategy","leadership","team management",
-  "budgeting","forecasting","onboarding","crm systems","microsoft office",
-  // soft / general
-  "communication","problem solving","teamwork","organization","multitasking","time management",
-  "analytical","presentation","written communication","verbal communication","cross-functional",
-  "collaboration","adaptability","attention to detail","coordination","follow-up",
-  // job titles
-  "analyst","developer","engineer","manager","coordinator","consultant","designer","specialist",
-  "associate","director","executive","administrator","architect","scientist","intern","technician"
-];
-
+/* ============ helpers ============ */
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function safeUrl(u){
+  try{
+    const url = new URL(u, location.href);
+    return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '#';
+  } catch(e){ return '#'; }
+}
 function escapeRegex(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-
-function wordBoundaryRegex(term){
-  const esc = escapeRegex(term);
-  return new RegExp('(^|[^a-z0-9])' + esc + '($|[^a-z0-9])', 'i');
+function htmlToText(html){
+  if(!html) return '';
+  // DOMParser builds an inert document: no scripts run, no images load.
+  const doc = new DOMParser().parseFromString(String(html), 'text/html');
+  doc.querySelectorAll('li,p,br,div,h1,h2,h3,h4,tr').forEach(el => el.append('\n'));
+  return (doc.body.textContent || '').replace(/[ \t]+/g,' ');
 }
 
-function extractSkills(text){
-  const lower = (text || '').toLowerCase();
-  const found = [];
-  for(const skill of SKILL_DICTIONARY){
-    if(wordBoundaryRegex(skill).test(lower)) found.push(skill);
+/* ============ skill dictionary ============ */
+// Each group has a weight: specific, hard-to-fake skills count more than soft skills or job titles.
+const SKILL_GROUPS = {
+  tech: {
+    weight: 3,
+    terms: [
+      "python","javascript","typescript","java","c++","c#","sql","nosql","mongodb","postgresql","mysql",
+      "react","angular","vue","node.js","next.js","express","django","flask","fastapi","spring",
+      "aws","azure","gcp","docker","kubernetes","terraform","git","linux","rest api","graphql","microservices",
+      "html","css","machine learning","deep learning","nlp","llm","computer vision","data science",
+      "data analysis","data engineering","statistics","etl","pandas","numpy","tensorflow","pytorch","scikit-learn",
+      "tableau","power bi","looker","quicksight","excel","vba","r","scala","golang","rust","php","ruby",
+      "swift","kotlin","ios","android","devops","ci/cd","jenkins","github actions","kafka","redis",
+      "elasticsearch","redshift","snowflake","databricks","spark","hadoop","airflow","bigquery",
+      "cloud computing","cybersecurity","blockchain","salesforce","sap","erp","figma","ux","ui",
+      "qa","test automation","selenium","matlab"
+    ]
+  },
+  business: {
+    weight: 2,
+    terms: [
+      "agile","scrum","jira","confluence","product management","project management",
+      "client success","account management","business development","sales","negotiation",
+      "stakeholder management","customer support","customer service","marketing","seo",
+      "content marketing","social media","communications","hr","recruitment","finance","accounting",
+      "operations","supply chain","logistics","consulting","strategy","budgeting","forecasting",
+      "onboarding","crm","microsoft office"
+    ]
+  },
+  soft: {
+    weight: 1,
+    terms: [
+      "communication","problem solving","teamwork","leadership","team management","organization",
+      "multitasking","time management","analytical","presentation","cross-functional",
+      "collaboration","adaptability","attention to detail","coordination","mentoring"
+    ]
+  },
+  title: {
+    weight: 1,
+    terms: [
+      "analyst","developer","engineer","manager","coordinator","consultant","designer","specialist",
+      "associate","director","administrator","architect","scientist","intern","technician"
+    ]
   }
+};
+
+// Alternate spellings that should count as the same skill.
+const ALIASES = {
+  "javascript":["js","ecmascript"], "typescript":["ts"], "node.js":["nodejs","node"],
+  "next.js":["nextjs"], "react":["reactjs","react.js"], "vue":["vue.js","vuejs"],
+  "postgresql":["postgres"], "kubernetes":["k8s"], "golang":["go lang"],
+  "aws":["amazon web services"], "gcp":["google cloud"], "azure":["microsoft azure"],
+  "machine learning":["ml"], "nlp":["natural language processing"], "llm":["llms","large language models"],
+  "ci/cd":["ci / cd","continuous integration"], "power bi":["powerbi"], "scikit-learn":["sklearn","scikit learn"],
+  "rest api":["rest","restful","rest apis","api","apis"], "ux":["user experience"], "ui":["user interface"],
+  "qa":["quality assurance"], "test automation":["automated testing","automation testing"],
+  "crm":["crm systems","hubspot"], "hr":["human resources"], "microsoft office":["ms office","office 365","microsoft 365"],
+  "communication":["communication skills","written communication","verbal communication"],
+  "problem solving":["problem-solving"], "cross-functional":["cross functional"],
+  "team management":["people management"], "mentoring":["mentored","mentor"],
+  "developer":["developers"], "engineer":["engineers","engineering"], "manager":["managers"]
+};
+
+const SKILL_INFO = new Map(); // term -> {group, weight, re}
+for(const [group, def] of Object.entries(SKILL_GROUPS)){
+  for(const term of def.terms){
+    let re;
+    if(term === 'r'){
+      // A bare "R" is only trusted in capitals, and never as part of "R&D" or "R'n'B".
+      re = /(^|[^A-Za-z0-9&])R(?=$|[^A-Za-z0-9&'’])/;
+    } else {
+      const variants = [term].concat(ALIASES[term] || []).map(escapeRegex).join('|');
+      re = new RegExp('(^|[^a-z0-9])(?:' + variants + ')(?=$|[^a-z0-9])', 'i');
+    }
+    SKILL_INFO.set(term, { group, weight: def.weight, re });
+  }
+}
+const HARD_GROUPS = new Set(['tech','business']);
+
+function findSkills(text){
+  const found = [];
+  if(!text) return found;
+  for(const [term, info] of SKILL_INFO){ if(info.re.test(text)) found.push(term); }
   return found;
+}
+const UPPER = new Set(["sql","nosql","aws","gcp","css","html","etl","nlp","llm","vba","r","php","ios","ci/cd","ux","ui","qa","sap","erp","crm","seo","hr"]);
+const PRETTY = {"javascript":"JavaScript","typescript":"TypeScript","mongodb":"MongoDB","postgresql":"PostgreSQL","mysql":"MySQL",
+  "node.js":"Node.js","next.js":"Next.js","fastapi":"FastAPI","graphql":"GraphQL","rest api":"REST API","pytorch":"PyTorch",
+  "tensorflow":"TensorFlow","scikit-learn":"scikit-learn","numpy":"NumPy","power bi":"Power BI","quicksight":"QuickSight",
+  "devops":"DevOps","github actions":"GitHub Actions","bigquery":"BigQuery","golang":"Go","c++":"C++","c#":"C#",
+  "android":"Android","matlab":"MATLAB","microsoft office":"Microsoft Office","cross-functional":"Cross-functional"};
+function label(term){
+  if(PRETTY[term]) return PRETTY[term];
+  if(UPPER.has(term)) return term.toUpperCase();
+  return term.charAt(0).toUpperCase() + term.slice(1);
+}
+function weightOf(terms){ return terms.reduce((s,t) => s + SKILL_INFO.get(t).weight, 0); }
+function byWeight(a,b){ return SKILL_INFO.get(b).weight - SKILL_INFO.get(a).weight; }
+
+/* ============ resume structure analysis ============ */
+const SECTION_PATTERNS = {
+  summary:        /^\s*(professional\s+|career\s+)?(summary|profile|objective|about\s+me)\b/im,
+  skills:         /^\s*(technical\s+|core\s+|key\s+)?(skills|competencies|tech\s+stack|technologies)\b/im,
+  experience:     /^\s*(professional\s+|work\s+|relevant\s+)?(experience|employment(\s+history)?|work\s+history|career\s+history)\b/im,
+  projects:       /^\s*(personal\s+|academic\s+|selected\s+|key\s+)?projects?\b/im,
+  education:      /^\s*(education|academic\s+background|qualifications)\b/im,
+  certifications: /^\s*(certifications?|licen[cs]es|courses)\b/im
+};
+const SECTION_LABELS = {
+  summary:'Summary', skills:'Skills', experience:'Experience', projects:'Projects',
+  education:'Education', certifications:'Certifications'
+};
+const ACTION_VERBS = ["achieved","automated","built","created","cut","delivered","designed","developed","drove",
+  "engineered","established","grew","improved","increased","implemented","launched","led","managed","migrated",
+  "optimized","optimised","owned","reduced","redesigned","resolved","scaled","shipped","spearheaded","streamlined",
+  "analyzed","analysed","coordinated","negotiated","mentored","trained","won","secured","generated","saved"];
+const WEAK_PHRASES = /\b(responsible for|duties (included|include)|worked on|helped( to)?|assisted (with|in)|tasked with|involved in)\b/i;
+
+function analyzeResume(text){
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const sections = {};
+  for(const [k, re] of Object.entries(SECTION_PATTERNS)){
+    sections[k] = lines.some(l => l.length < 45 && re.test(l));
+  }
+  const bulletRe = /^([•\-\*▪●◦‣–·]|\d+[.)])\s+/;
+  const bullets = lines.filter(l => bulletRe.test(l)).map(l => l.replace(bulletRe,''));
+  // Long sentence-like lines also count as achievement statements when there are no bullet markers.
+  const statements = bullets.length ? bullets : lines.filter(l => l.split(' ').length >= 8);
+  const quantified = statements.filter(l => /(\d+\s?%|[$€£]\s?\d|\b\d{2,}\b|\b\d+(\.\d+)?\s?(k|m|x)\b)/i.test(l));
+  const verbStart = statements.filter(l => ACTION_VERBS.includes((l.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g,'')));
+  const weak = statements.filter(l => WEAK_PHRASES.test(l));
+  return {
+    words, sections, bullets, statements, quantified, verbStart, weak,
+    hasEmail: /[\w.+-]+@[\w-]+\.[\w.-]+/.test(text),
+    hasPhone: /(\+?\d[\d\s().-]{7,}\d)/.test(text),
+    hasLinkedIn: /linkedin\.com\//i.test(text),
+    hasGitHub: /github\.com\//i.test(text) || /\bportfolio\b/i.test(text),
+    firstPerson: (text.match(/\b(I|my|me)\b/g) || []).length
+  };
 }
 
 /* ============ file handling ============ */
@@ -303,7 +456,7 @@ const fileChipHost = document.getElementById('fileChipHost');
 const inputHint = document.getElementById('inputHint');
 
 function showFileChip(name){
-  fileChipHost.innerHTML = `<span class="file-chip">📄 ${name} <button id="clearFileBtn" aria-label="Remove file">✕</button></span>`;
+  fileChipHost.innerHTML = `<span class="file-chip">📄 ${esc(name)} <button id="clearFileBtn" aria-label="Remove file">✕</button></span>`;
   document.getElementById('clearFileBtn').addEventListener('click', (e) => {
     e.stopPropagation();
     uploadedFileText = ''; uploadedFileName = '';
@@ -312,31 +465,71 @@ function showFileChip(name){
   });
 }
 
+const PDFJS_VERSION = '3.11.174';
+const PDFJS_BASE = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/`;
+let pdfjsPromise = null;
+function loadPdfJs(){
+  // Only the PDF reader library is downloaded; the resume itself is read locally and never sent anywhere.
+  if(!pdfjsPromise){
+    pdfjsPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = PDFJS_BASE + 'pdf.min.js';
+      s.onload = () => {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
+        resolve(window.pdfjsLib);
+      };
+      s.onerror = () => { pdfjsPromise = null; reject(new Error('Could not load PDF reader')); };
+      document.head.appendChild(s);
+    });
+  }
+  return pdfjsPromise;
+}
+async function pdfToText(buf){
+  const pdfjsLib = await loadPdfJs();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  const pages = [];
+  for(let i = 1; i <= pdf.numPages; i++){
+    const content = await (await pdf.getPage(i)).getTextContent();
+    let out = '';
+    for(const item of content.items){ out += item.str + (item.hasEOL ? '\n' : ''); }
+    pages.push(out);
+  }
+  return pages.join('\n');
+}
+
 async function handleFile(file){
   inputHint.textContent = '';
   const name = file.name.toLowerCase();
   try{
+    let text;
     if(name.endsWith('.txt')){
-      uploadedFileText = await file.text();
-      uploadedFileName = file.name;
-      showFileChip(file.name);
+      text = await file.text();
     } else if(name.endsWith('.docx')){
-      const buf = await file.arrayBuffer();
-      const result = await window.mammoth.extractRawText({ arrayBuffer: buf });
-      uploadedFileText = result.value || '';
-      uploadedFileName = file.name;
-      showFileChip(file.name);
+      const result = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+      text = result.value || '';
     } else if(name.endsWith('.pdf')){
-      inputHint.textContent = 'PDF upload isn\'t supported — please paste the text instead, or save as .docx/.txt.';
+      fileChipHost.innerHTML = `<span class="file-chip"><span class="spinner"></span> Reading ${esc(file.name)}…</span>`;
+      text = await pdfToText(await file.arrayBuffer());
+      if(text.replace(/\s/g,'').length < 40){
+        fileChipHost.innerHTML = '';
+        inputHint.textContent = 'That PDF has no selectable text (it may be a scanned image). Paste the text instead, or export it as .docx.';
+        return;
+      }
     } else {
-      inputHint.textContent = 'Unsupported file type. Use .docx or .txt.';
+      inputHint.textContent = 'Unsupported file type. Use .pdf, .docx or .txt.';
+      return;
     }
+    uploadedFileText = text;
+    uploadedFileName = file.name;
+    showFileChip(file.name);
   } catch(err){
+    fileChipHost.innerHTML = '';
     inputHint.textContent = 'Could not read that file — try pasting the text instead.';
   }
 }
 
 dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); } });
 fileInput.addEventListener('change', (e) => { if(e.target.files[0]) handleFile(e.target.files[0]); });
 ['dragenter','dragover'].forEach(evt => dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add('drag'); }));
 ['dragleave','drop'].forEach(evt => dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('drag'); }));
@@ -354,42 +547,143 @@ tabBtns.forEach(btn => btn.addEventListener('click', () => {
 }));
 
 /* ============ job fetching ============ */
+let jobsCache = null; // { at, jobs }
 async function fetchJobs(maxPages){
+  if(jobsCache && Date.now() - jobsCache.at < 10 * 60 * 1000) return jobsCache.jobs;
   let all = [];
   for(let p = 1; p <= maxPages; p++){
     const res = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${p}`);
-    if(!res.ok) throw new Error('API responded with status ' + res.status);
+    if(!res.ok){ if(all.length) break; throw new Error('API responded with status ' + res.status); }
     const json = await res.json();
     if(!json.data || !json.data.length) break;
     all = all.concat(json.data);
     if(json.data.length < 50) break;
   }
+  jobsCache = { at: Date.now(), jobs: all };
   return all;
 }
 
 /* ============ scoring ============ */
+// Match % = how much of what the job asks for (weighted) your resume shows.
 function scoreJobs(jobs, resumeSkills){
-  if(!resumeSkills.length) return [];
-  const scored = jobs.map(job => {
-    const titleL = (job.title || '').toLowerCase();
-    const tagsArr = job.tags || [];
-    const tagsL = tagsArr.map(t => (t||'').toLowerCase());
-    const descL = (job.description || '').toLowerCase();
-    let weightedScore = 0;
-    const matched = [];
-    for(const skill of resumeSkills){
-      const re = wordBoundaryRegex(skill);
-      let hit = false;
-      if(re.test(titleL)){ weightedScore += 3; hit = true; }
-      if(tagsL.some(t => re.test(t))){ weightedScore += 2; hit = true; }
-      if(!hit && re.test(descL)){ weightedScore += 1; hit = true; }
-      if(hit) matched.push(skill);
+  const resumeSet = new Set(resumeSkills);
+  const scored = [];
+  for(const job of jobs){
+    const tags = (job.tags || []).map(t => String(t || ''));
+    const descText = htmlToText(job.description);
+    const titleSkills = findSkills(job.title || '');
+    const tagSkills = findSkills(tags.join(' , '));
+    const jobSkills = [...new Set(titleSkills.concat(tagSkills, findSkills(descText)))];
+    const matched = jobSkills.filter(s => resumeSet.has(s)).sort(byWeight);
+    const missing = jobSkills.filter(s => !resumeSet.has(s) && SKILL_INFO.get(s).group !== 'title').sort(byWeight);
+    // Skip jobs where the only overlap is soft skills or a generic title word.
+    if(!matched.some(s => HARD_GROUPS.has(SKILL_INFO.get(s).group))) continue;
+    const reqWeight = weightOf(jobSkills);
+    // Postings that name very few skills get a floor on the denominator, so one shared skill can't read as a 60%+ fit.
+    const coverage = reqWeight ? weightOf(matched) / Math.max(reqWeight, 8) : 0;
+    const titleHits = matched.filter(s => titleSkills.includes(s)).length;
+    const tagHits = matched.filter(s => tagSkills.includes(s)).length;
+    const depth = Math.min(1, weightOf(matched) / 12);
+    const rank = coverage * 0.6 + depth * 0.25 + Math.min(titleHits, 2) * 0.05 + Math.min(tagHits, 3) * 0.02;
+    scored.push(Object.assign({}, job, {
+      _percent: Math.round(coverage * 100), _rank: rank, _matched: matched, _missing: missing,
+      _jobSkills: jobSkills, _titleSkills: titleSkills, _desc: descText
+    }));
+  }
+  return scored.sort((a,b) => b._rank - a._rank);
+}
+
+/* ============ tailoring advice ============ */
+function roleType(job){
+  const t = (job.title || '').toLowerCase();
+  if(/\b(intern|internship|junior|graduate|trainee|werkstudent|working student|entry)\b/.test(t)) return 'entry';
+  const techW = weightOf(job._jobSkills.filter(s => SKILL_INFO.get(s).group === 'tech'));
+  const bizW = weightOf(job._jobSkills.filter(s => SKILL_INFO.get(s).group === 'business'));
+  return techW >= bizW ? 'tech' : 'business';
+}
+const SECTION_ORDER = {
+  tech:     ['summary','skills','experience','projects','education','certifications'],
+  business: ['summary','experience','skills','education','certifications'],
+  entry:    ['summary','education','projects','skills','experience','certifications']
+};
+const ROLE_TYPE_LABEL = {
+  tech: 'technical role — recruiters scan for your stack first',
+  business: 'business / client-facing role — recruiters look for track record first',
+  entry: 'entry-level role — education and projects carry the most weight'
+};
+function looksGerman(text){
+  const m = (' ' + text.toLowerCase() + ' ').match(/\s(und|wir|die|der|das|sie|mit|für|ihre|eine)\s/g);
+  return (m || []).length > 15;
+}
+
+function buildAdvice(job, a, resumeText){
+  const type = roleType(job);
+  const out = [];
+
+  // 1. Section order
+  const order = SECTION_ORDER[type];
+  const orderHtml = order.map(k => {
+    const have = a.sections[k];
+    return `<li class="${have ? 'ok' : 'miss'}">${SECTION_LABELS[k]}${have ? '' : ' <span class="tag-miss">add this</span>'}</li>`;
+  }).join('');
+  out.push(`<div class="adv-sec"><h4>1 · Order your sections like this</h4>
+    <p class="adv-note">This looks like a ${ROLE_TYPE_LABEL[type]}.</p>
+    <ol class="adv-order">${orderHtml}</ol></div>`);
+
+  // 2. Summary draft
+  const top = job._matched.filter(s => SKILL_INFO.get(s).group !== 'title').slice(0, 3).map(label);
+  const titleClean = String(job.title || 'this role').replace(/\s*\((m|f|w|d|x|all genders?)[\/|,\s\w]*\)\s*/gi,' ').replace(/\s+/g,' ').trim();
+  const summary = top.length
+    ? `${titleClean} candidate with hands-on experience in ${top.length > 1 ? top.slice(0,-1).join(', ') + ' and ' + top[top.length-1] : top[0]}. [Add one result you're proud of, with a number — e.g. "cut reporting time by 40%".] Looking to bring this to ${job.company_name || 'your team'}.`
+    : '';
+  if(summary){
+    out.push(`<div class="adv-sec"><h4>2 · Open with a summary aimed at this job</h4>
+      <p class="adv-note">${a.sections.summary ? 'Rewrite your summary' : 'Add a 2–3 line summary at the top'} so it uses the posting's job title and your strongest matching skills. Draft:</p>
+      <div class="adv-draft"><span>${esc(summary)}</span><button class="copy-btn" data-copy="${esc(summary)}">Copy</button></div></div>`);
+  }
+
+  // 3. Skills section
+  const lead = job._matched.filter(s => SKILL_INFO.get(s).group !== 'title');
+  const missHard = job._missing.filter(s => HARD_GROUPS.has(SKILL_INFO.get(s).group)).slice(0, 10);
+  out.push(`<div class="adv-sec"><h4>3 · Re-order your Skills section</h4>
+    <p class="adv-note">List these first — they're in the posting <i>and</i> your resume:</p>
+    <div class="skill-chips">${lead.map(s => `<span class="skill-chip">${esc(label(s))}</span>`).join('') || '<span class="adv-note">—</span>'}</div>
+    ${missHard.length ? `<p class="adv-note" style="margin-top:12px">The posting also mentions these. <b>Only add them if you've really used them</b> — even a course or side project counts, and say so:</p>
+    <div class="skill-chips">${missHard.map(s => `<span class="skill-chip missing">${esc(label(s))}</span>`).join('')}</div>` : ''}</div>`);
+
+  // 4. Experience bullets
+  const bulletTips = [];
+  const statements = a.statements.length;
+  if(statements){
+    const relevant = a.statements.filter(l => !WEAK_PHRASES.test(l) && job._matched.some(s => SKILL_INFO.get(s).re.test(l))).slice(0, 3);
+    if(relevant.length){
+      bulletTips.push(`Move bullets like these to the top of each job — they prove skills this posting wants:<ul class="adv-quotes">${relevant.map(l => `<li>${esc(l.length > 140 ? l.slice(0,137) + '…' : l)}</li>`).join('')}</ul>`);
     }
-    const percent = Math.round(100 * matched.length / resumeSkills.length);
-    return Object.assign({}, job, { _score: weightedScore, _percent: percent, _matched: matched });
-  });
-  return scored.filter(j => j._matched.length > 0)
-    .sort((a,b) => (b._matched.length - a._matched.length) || (b._score - a._score));
+    const pctQ = Math.round(100 * a.quantified.length / statements);
+    if(pctQ < 50) bulletTips.push(`Only <b>${a.quantified.length} of ${statements}</b> bullet points include a number. Aim for at least half: team size, %, time saved, money, users, volume.`);
+    if(a.weak.length){
+      bulletTips.push(`Rewrite passive phrasing ("responsible for", "worked on", "helped") as <b>action verb + what you did + result</b>:<ul class="adv-quotes">${a.weak.slice(0,3).map(l => `<li>${esc(l.length > 140 ? l.slice(0,137) + '…' : l)}</li>`).join('')}</ul>`);
+    }
+    if(a.verbStart.length < statements / 2) bulletTips.push(`Start bullets with a strong verb such as <i>Built, Led, Reduced, Automated, Launched, Negotiated</i>.`);
+  } else {
+    bulletTips.push(`Write your experience as bullet points (•) — one achievement per line, each with a measurable result.`);
+  }
+  out.push(`<div class="adv-sec"><h4>4 · Sharpen your experience bullets</h4><ul class="adv-list">${bulletTips.map(t => `<li>${t}</li>`).join('')}</ul></div>`);
+
+  // 5. Other checks
+  const other = [];
+  const titleWords = job._titleSkills.filter(s => !new RegExp(escapeRegex(s), 'i').test(resumeText));
+  if(titleWords.length) other.push(`The job title says <b>${esc(titleWords.map(label).join(', '))}</b> but your resume never does. If it fairly describes your work, use the same wording — recruiters and applicant-tracking systems search for it.`);
+  if(!a.hasEmail || !a.hasPhone) other.push(`Add ${!a.hasEmail && !a.hasPhone ? 'an email address and phone number' : !a.hasEmail ? 'an email address' : 'a phone number'} to your header.`);
+  if(!a.hasLinkedIn) other.push(`Add your LinkedIn URL to your header.`);
+  if(type === 'tech' && !a.hasGitHub) other.push(`For a technical role, link to your GitHub or portfolio.`);
+  if(a.firstPerson > 3) other.push(`Drop "I / my / me" — resume bullets read better without pronouns.`);
+  if(a.words > 900) other.push(`At about ${a.words} words your resume probably runs past 2 pages. Cut bullets that don't support this role.`);
+  else if(a.words < 250) other.push(`At about ${a.words} words your resume is thin. Add more detail on what you built or achieved.`);
+  if(looksGerman(job._desc)) other.push(`This posting is written in German, so the company may expect a German CV (Lebenslauf). Check before you apply.`);
+  if(other.length) out.push(`<div class="adv-sec"><h4>5 · Final checks</h4><ul class="adv-list">${other.map(t => `<li>${t}</li>`).join('')}</ul></div>`);
+
+  return out.join('');
 }
 
 /* ============ render ============ */
@@ -406,13 +700,20 @@ function timeAgo(dateVal){
   return d.toLocaleDateString();
 }
 
-function renderSkills(skills){
+function renderSkills(skills, analysis){
   const host = document.getElementById('skillsHost');
   if(!skills.length){ host.innerHTML = ''; return; }
+  const found = Object.entries(analysis.sections).filter(([,v]) => v).map(([k]) => SECTION_LABELS[k]);
+  const statements = analysis.statements.length;
   host.innerHTML = `
     <div class="skills-block">
       <h3>Detected in your resume (${skills.length})</h3>
-      <div class="skill-chips">${skills.map(s => `<span class="skill-chip">${s}</span>`).join('')}</div>
+      <div class="skill-chips">${skills.slice().sort(byWeight).map(s => `<span class="skill-chip">${esc(label(s))}</span>`).join('')}</div>
+      <div class="health-row">
+        <span>Sections found: <b>${found.length ? esc(found.join(', ')) : 'none detected'}</b></span>
+        <span>Bullets with numbers: <b>${analysis.quantified.length}/${statements}</b></span>
+        <span>Length: <b>~${analysis.words} words</b></span>
+      </div>
     </div>`;
 }
 
@@ -422,47 +723,86 @@ function matchClass(pct){
   return 'low';
 }
 
-function renderResults(jobs){
+let currentRanked = [];
+let currentAnalysis = null;
+let currentResumeText = '';
+let shownCount = 0;
+const PAGE_SIZE = 15;
+
+function jobCard(job, idx){
+  const loc = job.location || (job.remote ? 'Remote' : 'Location not specified');
+  const remote = job.remote && job.location && !/remote/i.test(job.location) ? `<span class="dot">·</span>Remote` : '';
+  const ago = timeAgo(job.created_at);
+  const url = safeUrl(job.url);
+  const missShow = job._missing.slice(0, 8);
+  return `
+    <div class="job-card">
+      <div class="job-top">
+        <div class="job-head">
+          <h3 class="job-title"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(job.title || 'Untitled role')}</a></h3>
+          <div class="job-meta">${esc(job.company_name || 'Unknown company')}<span class="dot">·</span>${esc(loc)}${remote}${ago ? `<span class="dot">·</span>${esc(ago)}` : ''}</div>
+        </div>
+        <div class="match-badge" title="Share of the skills this posting mentions that also appear in your resume (specific skills count more than soft skills)">
+          <div class="match-pct ${matchClass(job._percent)}">${job._percent}%</div>
+          <div class="match-lbl">fit</div>
+          <div class="match-bar"><div style="width:${job._percent}%"></div></div>
+        </div>
+      </div>
+      <div class="job-why">You have <b>${job._matched.length}</b> of the <b>${job._jobSkills.length}</b> skills this posting mentions.</div>
+      <div class="job-tags">
+        ${job._matched.map(s => `<span class="job-tag matched">✓ ${esc(label(s))}</span>`).join('')}
+        ${missShow.map(s => `<span class="job-tag missing">${esc(label(s))}</span>`).join('')}
+        ${job._missing.length > missShow.length ? `<span class="job-tag">+${job._missing.length - missShow.length} more</span>` : ''}
+      </div>
+      <div class="job-actions">
+        <button class="tailor-btn" data-idx="${idx}" aria-expanded="false">How to tailor my resume for this role ▾</button>
+        <a class="job-apply" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View &amp; apply →</a>
+      </div>
+      <div class="advice" id="advice-${idx}" hidden></div>
+    </div>`;
+}
+
+function renderResults(){
   const host = document.getElementById('resultsHost');
-  if(!jobs.length){
+  if(!currentRanked.length){
     host.innerHTML = `<div class="empty-state">No strong matches found in the current listings. Try adding more detail to your resume text, or check back later as new jobs are posted.</div>`;
     return;
   }
-  const top = jobs.slice(0, 15);
-  const cards = top.map(job => {
-    const loc = job.location || (job.remote ? 'Remote' : 'Location not specified');
-    const tagsArr = (job.tags || []).slice(0, 8);
-    const matchedSet = new Set(job._matched);
-    const tagsHtml = tagsArr.map(t => {
-      const isMatched = [...matchedSet].some(m => wordBoundaryRegex(m).test((t||'').toLowerCase()));
-      return `<span class="job-tag${isMatched ? ' matched' : ''}">${t}</span>`;
-    }).join('');
-    const ago = timeAgo(job.created_at);
-    return `
-      <div class="job-card">
-        <div class="job-top">
-          <div>
-            <h3 class="job-title"><a href="${job.url}" target="_blank" rel="noopener">${job.title || 'Untitled role'}</a></h3>
-            <div class="job-meta">${job.company_name || 'Unknown company'}<span class="dot">·</span>${loc}${ago ? `<span class="dot">·</span>${ago}` : ''}</div>
-          </div>
-          <div class="match-badge">
-            <div class="match-pct ${matchClass(job._percent)}">${job._percent}%</div>
-            <div class="match-lbl">match</div>
-            <div class="match-bar"><div style="width:${job._percent}%"></div></div>
-          </div>
-        </div>
-        ${tagsHtml ? `<div class="job-tags">${tagsHtml}</div>` : ''}
-        <a class="job-apply" href="${job.url}" target="_blank" rel="noopener">View &amp; apply →</a>
-      </div>`;
-  }).join('');
-
+  const top = currentRanked.slice(0, shownCount);
   host.innerHTML = `
     <div class="results-head">
       <h2>Ranked matches</h2>
-      <span class="count">showing top ${top.length} of ${jobs.length} matched listings</span>
+      <span class="count">showing ${top.length} of ${currentRanked.length} matched listings</span>
     </div>
-    <div class="job-list">${cards}</div>`;
+    <div class="job-list">${top.map(jobCard).join('')}</div>
+    ${shownCount < currentRanked.length ? `<div class="more-row"><button class="tab-btn" id="moreBtn">Show more matches</button></div>` : ''}`;
 }
+
+document.getElementById('resultsHost').addEventListener('click', (e) => {
+  const tailor = e.target.closest('.tailor-btn');
+  if(tailor){
+    const idx = +tailor.dataset.idx;
+    const panel = document.getElementById('advice-' + idx);
+    const open = panel.hidden;
+    if(open && !panel.innerHTML) panel.innerHTML = buildAdvice(currentRanked[idx], currentAnalysis, currentResumeText);
+    panel.hidden = !open;
+    tailor.setAttribute('aria-expanded', String(open));
+    tailor.textContent = open ? 'Hide tailoring tips ▴' : 'How to tailor my resume for this role ▾';
+    return;
+  }
+  const copy = e.target.closest('.copy-btn');
+  if(copy){
+    navigator.clipboard.writeText(copy.dataset.copy).then(() => {
+      copy.textContent = 'Copied!';
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+    }).catch(() => { copy.textContent = 'Select & copy manually'; });
+    return;
+  }
+  if(e.target.id === 'moreBtn'){
+    shownCount += PAGE_SIZE;
+    renderResults();
+  }
+});
 
 /* ============ main flow ============ */
 const matchBtn = document.getElementById('matchBtn');
@@ -488,21 +828,24 @@ matchBtn.addEventListener('click', async () => {
   matchBtn.disabled = true;
   statusArea.innerHTML = `<div class="loading-row"><span class="spinner"></span> Fetching live listings and scoring matches…</div>`;
 
-  const skills = extractSkills(text);
-  renderSkills(skills);
+  const skills = findSkills(text);
+  currentAnalysis = analyzeResume(text);
+  currentResumeText = text;
+  renderSkills(skills, currentAnalysis);
 
-  if(!skills.length){
+  if(!skills.some(s => HARD_GROUPS.has(SKILL_INFO.get(s).group))){
     statusArea.innerHTML = '';
-    document.getElementById('resultsHost').innerHTML = `<div class="empty-state">We couldn't detect any recognisable skills or role keywords in that text. Try pasting a more detailed resume.</div>`;
+    document.getElementById('resultsHost').innerHTML = `<div class="empty-state">We couldn't detect any specific skills (tools, technologies or business areas) in that text. Try pasting a more detailed resume.</div>`;
     matchBtn.disabled = false;
     return;
   }
 
   try{
     const jobs = await fetchJobs(3);
-    const ranked = scoreJobs(jobs, skills);
+    currentRanked = scoreJobs(jobs, skills);
+    shownCount = PAGE_SIZE;
     statusArea.innerHTML = '';
-    renderResults(ranked);
+    renderResults();
   } catch(err){
     statusArea.innerHTML = `<div class="error-box"><b>Couldn't load live listings.</b> The job board API might be temporarily unavailable, or your network/browser is blocking the request. Please try again in a moment.</div>`;
   } finally {
