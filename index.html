@@ -193,6 +193,20 @@
   .health-row{display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:12.5px; color:var(--muted);}
   .health-row b{color:var(--text); font-weight:600;}
   .more-row{text-align:center; margin-top:16px;}
+  .ats-num{font-family:var(--head); font-weight:800;}
+  .ats-num.high, .ats-chip.high{color:var(--green);}
+  .ats-num.mid, .ats-chip.mid{color:var(--violet);}
+  .ats-num.low, .ats-chip.low{color:var(--coral);}
+  .ats-chip{display:inline-block; margin-top:8px; font-family:var(--head); font-weight:700; font-size:11px; border:1px solid currentColor; border-radius:6px; padding:2px 7px; white-space:nowrap;}
+  .ats-box{margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13px;}
+  .ats-box summary{cursor:pointer; font-family:var(--head); font-weight:700;}
+  .ats-hint{font-family:var(--body); font-weight:400; font-size:12px; color:var(--muted); margin-left:6px;}
+  .ats-bars{display:flex; flex-direction:column; gap:7px; margin-top:12px;}
+  .ats-bar-row{display:grid; grid-template-columns:170px 1fr 48px; align-items:center; gap:10px; font-size:12.5px; color:var(--muted);}
+  .ats-bar-row b{color:var(--text); font-weight:600; text-align:right;}
+  .ats-bar{height:6px; border-radius:4px; background:var(--line); overflow:hidden;}
+  .ats-bar div{height:100%; border-radius:4px; background:linear-gradient(90deg, var(--violet), var(--green));}
+  @media (max-width:560px){ .ats-bar-row{grid-template-columns:120px 1fr 44px;} }
   .file-chip .spinner{width:12px; height:12px;}
 
   footer.foot{
@@ -253,7 +267,7 @@
   <div id="resultsHost"></div>
 
   <footer class="foot">
-    <b>How this works:</b> your resume is scanned in your browser against a dictionary of ~170 skills and job titles, including common alternate spellings (e.g. JS → JavaScript, k8s → Kubernetes). Live listings come from Arbeitnow's free public job board API (no key needed). Each listing's fit % is the share of the skills <i>that posting</i> mentions which your resume also shows. Specific tools and technologies count 3×, business skills 2×, and soft skills 1×. Tailoring tips are rule-based checks on your resume's sections, bullets and wording, compared against that posting. No AI or external processing is involved. PDFs are read locally with pdf.js, and nothing you paste or upload ever leaves your browser.<br/><br/>
+    <b>How this works:</b> your resume is scanned in your browser against a dictionary of ~170 skills and job titles, including common alternate spellings (e.g. JS → JavaScript, k8s → Kubernetes). Live listings come from Arbeitnow's free public job board API (no key needed). Each listing's fit % is the share of the skills <i>that posting</i> mentions which your resume also shows. Specific tools and technologies count 3×, business skills 2×, and soft skills 1×. The ATS score is an estimate: 50 points for keyword match, 10 for job-title match and 40 for resume format (contact details, standard headings, layout, dates, bullets, skills, length). Tailoring tips are rule-based checks on your resume's sections, bullets and wording, compared against that posting. No AI or external processing is involved. PDFs are read locally with pdf.js, and nothing you paste or upload ever leaves your browser.<br/><br/>
     Heads up: Arbeitnow's listings skew toward tech/data roles based in Europe or fully remote, so match quality will vary depending on your field and location.
   </footer>
 
@@ -442,9 +456,72 @@ function analyzeResume(text){
     hasPhone: /(\+?\d[\d\s().-]{7,}\d)/.test(text),
     hasLinkedIn: /linkedin\.com\//i.test(text),
     hasGitHub: /github\.com\//i.test(text) || /\bportfolio\b/i.test(text),
-    firstPerson: (text.match(/\b(I|my|me)\b/g) || []).length
+    firstPerson: (text.match(/\b(I|my|me)\b/g) || []).length,
+    dateCount: (text.match(/\b(19|20)\d{2}\b/g) || []).length,
+    // Tabs or wide gaps inside lines usually mean tables or multi-column layouts, which many ATS parsers scramble.
+    columnLines: lines.filter(l => /\t|\S {4,}\S/.test(l)).length,
+    lineCount: lines.length,
+    // Icon-font glyphs and decorative symbols often come through as junk characters.
+    oddChars: (text.match(/[\uE000-\uF8FF\uFFFD\u2600-\u27BF]/g) || []).length
   };
 }
+
+/* ============ approximate ATS score ============ */
+// A rough, rule-based estimate of how well applicant-tracking systems can read and rank this resume.
+// Real ATS products differ; this checks the things most of them care about.
+function atsFormatScore(a, skills){
+  const hard = skills.filter(s => HARD_GROUPS.has(SKILL_INFO.get(s).group)).length;
+  const coreSections = ['skills','experience','education'].filter(k => a.sections[k]).length;
+  const stmts = a.statements.length;
+  const qRatio = stmts ? a.quantified.length / stmts : 0;
+  const vRatio = stmts ? a.verbStart.length / stmts : 0;
+  const items = [
+    { label: 'Contact details', max: 10,
+      pts: (a.hasEmail ? 5 : 0) + (a.hasPhone ? 3 : 0) + (a.hasLinkedIn ? 2 : 0),
+      tip: 'Put your email, phone and LinkedIn URL as plain text at the top (not in a header/footer or image).' },
+    { label: 'Standard section headings', max: 20,
+      pts: Math.round(coreSections / 3 * 16) + (a.sections.summary ? 4 : 0),
+      tip: 'Use plain headings ATS look for: Summary, Skills, Experience, Education.' },
+    { label: 'Readable layout', max: 15,
+      pts: Math.max(0, 15 - (a.lineCount && a.columnLines / a.lineCount > 0.15 ? 8 : 0) - Math.min(7, a.oddChars)),
+      tip: 'Avoid tables, text boxes, multiple columns and icons. One column of plain text parses best.' },
+    { label: 'Dates on your roles', max: 10,
+      pts: a.dateCount >= 4 ? 10 : a.dateCount >= 2 ? 6 : a.dateCount ? 3 : 0,
+      tip: 'Give every role and degree dates, e.g. "Mar 2022 – Present".' },
+    { label: 'Bullet points with results', max: 20,
+      pts: (a.bullets.length >= 3 ? 6 : a.bullets.length ? 3 : 0) + Math.round(Math.min(1, qRatio / 0.5) * 8) + Math.round(Math.min(1, vRatio / 0.6) * 6),
+      tip: 'Use • bullets that start with an action verb and include a number.' },
+    { label: 'Skill keywords', max: 15,
+      pts: Math.round(Math.min(1, hard / 10) * 15),
+      tip: 'Name concrete tools and skills in a Skills section and in your bullets.' },
+    { label: 'Length & wording', max: 10,
+      pts: (a.words >= 300 && a.words <= 900 ? 6 : a.words >= 200 && a.words <= 1100 ? 3 : 0) + (a.weak.length === 0 ? 2 : 0) + (a.firstPerson <= 3 ? 2 : 0),
+      tip: 'Aim for 300–900 words, skip "responsible for" and drop I/my/me.' }
+  ];
+  items.forEach(it => { it.pts = Math.max(0, Math.min(it.max, it.pts)); });
+  return { score: items.reduce((t, it) => t + it.pts, 0), items };
+}
+
+function cleanTitle(title){
+  return String(title || '')
+    .replace(/\s*\((m|f|w|d|x|all genders?)[\/|,\s\w]*\)\s*/gi, ' ')
+    .replace(/\b(senior|sr\.?|junior|jr\.?|lead|principal|staff)\b/gi, ' ')
+    .replace(/[^\p{L}\p{N}+#./ -]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Per-job: keywords 50 + job-title match 10 + format 40.
+function jobAtsScore(job, formatScore, resumeText){
+  const core = cleanTitle(job.title).toLowerCase();
+  const lower = resumeText.toLowerCase();
+  let titlePts = 0;
+  if(core && core.length > 3 && lower.includes(core)) titlePts = 10;
+  else if(job._titleSkills.length && job._titleSkills.every(s => SKILL_INFO.get(s).re.test(resumeText))) titlePts = 6;
+  else if(job._titleSkills.some(s => SKILL_INFO.get(s).re.test(resumeText))) titlePts = 3;
+  const kwPts = Math.round(job._percent / 2);
+  const fmtPts = Math.round(formatScore * 0.4);
+  return { score: kwPts + titlePts + fmtPts, kwPts, titlePts, fmtPts, core };
+}
+function atsClass(n){ return n >= 75 ? 'high' : n >= 50 ? 'mid' : 'low'; }
 
 /* ============ file handling ============ */
 let uploadedFileText = '';
@@ -620,6 +697,20 @@ function buildAdvice(job, a, resumeText){
   const type = roleType(job);
   const out = [];
 
+  // 0. ATS estimate for this job
+  const ats = jobAtsScore(job, currentFormat.score, resumeText);
+  const fixes = [];
+  if(ats.kwPts < 40 && job._missing.length) fixes.push(`Work in the posting's keywords you genuinely have (see step 3). This is worth up to <b>+${50 - ats.kwPts}</b>.`);
+  if(ats.titlePts < 10 && ats.core) fixes.push(`Use the job title "<b>${esc(ats.core)}</b>" in your summary or headline, if it's accurate. Worth up to <b>+${10 - ats.titlePts}</b>.`);
+  currentFormat.items.filter(it => it.pts < it.max).sort((x, y) => (y.max - y.pts) - (x.max - x.pts)).slice(0, 3)
+    .forEach(it => fixes.push(`${esc(it.label)}: ${esc(it.tip)}`));
+  out.push(`<div class="adv-sec"><h4>Approximate ATS score for this job: <span class="ats-num ${atsClass(ats.score)}">${ats.score}/100</span></h4>
+    <div class="ats-bars">
+      ${atsBar('Keyword match', ats.kwPts, 50)}${atsBar('Job title match', ats.titlePts, 10)}${atsBar('Resume format', ats.fmtPts, 40)}
+    </div>
+    ${fixes.length ? `<p class="adv-note" style="margin-top:10px">Biggest ways to raise it:</p><ul class="adv-list">${fixes.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+    <p class="adv-note" style="margin-top:10px">An estimate only. Real ATS (Workday, Greenhouse, Lever…) score differently, but they all reward these same basics.</p></div>`);
+
   // 1. Section order
   const order = SECTION_ORDER[type];
   const orderHtml = order.map(k => {
@@ -700,6 +791,10 @@ function timeAgo(dateVal){
   return d.toLocaleDateString();
 }
 
+function atsBar(label, pts, max){
+  return `<div class="ats-bar-row"><span>${esc(label)}</span><div class="ats-bar"><div style="width:${Math.round(100 * pts / max)}%"></div></div><b>${pts}/${max}</b></div>`;
+}
+
 function renderSkills(skills, analysis){
   const host = document.getElementById('skillsHost');
   if(!skills.length){ host.innerHTML = ''; return; }
@@ -714,6 +809,11 @@ function renderSkills(skills, analysis){
         <span>Bullets with numbers: <b>${analysis.quantified.length}/${statements}</b></span>
         <span>Length: <b>~${analysis.words} words</b></span>
       </div>
+      <details class="ats-box">
+        <summary>ATS format score (approx.): <span class="ats-num ${atsClass(currentFormat.score)}">${currentFormat.score}/100</span> <span class="ats-hint">How readable your resume is to applicant-tracking systems. Click for the breakdown.</span></summary>
+        <div class="ats-bars">${currentFormat.items.map(it => atsBar(it.label, it.pts, it.max)).join('')}</div>
+        <ul class="adv-list" style="margin-top:12px">${currentFormat.items.filter(it => it.pts < it.max).map(it => `<li><b>${esc(it.label)}:</b> ${esc(it.tip)}</li>`).join('') || '<li>Nothing to fix. Nice work.</li>'}</ul>
+      </details>
     </div>`;
 }
 
@@ -725,6 +825,7 @@ function matchClass(pct){
 
 let currentRanked = [];
 let currentAnalysis = null;
+let currentFormat = null;
 let currentResumeText = '';
 let shownCount = 0;
 const PAGE_SIZE = 15;
@@ -746,6 +847,7 @@ function jobCard(job, idx){
           <div class="match-pct ${matchClass(job._percent)}">${job._percent}%</div>
           <div class="match-lbl">fit</div>
           <div class="match-bar"><div style="width:${job._percent}%"></div></div>
+          <div class="ats-chip ${atsClass(jobAtsScore(job, currentFormat.score, currentResumeText).score)}" title="Approximate ATS score for this job: keyword match + job-title match + resume format">ATS ≈ ${jobAtsScore(job, currentFormat.score, currentResumeText).score}</div>
         </div>
       </div>
       <div class="job-why">You have <b>${job._matched.length}</b> of the <b>${job._jobSkills.length}</b> skills this posting mentions.</div>
@@ -830,6 +932,7 @@ matchBtn.addEventListener('click', async () => {
 
   const skills = findSkills(text);
   currentAnalysis = analyzeResume(text);
+  currentFormat = atsFormatScore(currentAnalysis, skills);
   currentResumeText = text;
   renderSkills(skills, currentAnalysis);
 
