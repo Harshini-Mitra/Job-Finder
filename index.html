@@ -6,7 +6,7 @@
 <title>Resume ↔ Job Matcher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0B0B14;
@@ -220,19 +220,236 @@
     .job-top{flex-direction:column;}
     .match-badge{text-align:left;}
   }
+  /* =================================================================
+     Visual layer: aurora background, glass panels, gauges, motion
+     ================================================================= */
+  @property --p { syntax:'<number>'; inherits:false; initial-value:0; }
+  :root{
+    --bg:#07060D;
+    --panel:rgba(22,19,38,0.58);
+    --panel-2:rgba(255,255,255,0.035);
+    --line:rgba(255,255,255,0.09);
+    --text:#F5F3FB;
+    --muted:#9C99B3;
+    --violet:#A385FF;
+    --coral:#FF7E5F;
+    --green:#41E8AC;
+    --cyan:#3FDDF7;
+    --pink:#F472B6;
+    --head:'Space Grotesk','Manrope','Segoe UI',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --grad:linear-gradient(120deg,#A385FF 0%,#F472B6 45%,#FF9A6B 100%);
+  }
+  body{background:var(--bg); overflow-x:hidden;}
+  ::selection{background:rgba(163,133,255,0.4);}
+
+  .bg-fx{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;}
+  .blob{position:absolute; width:48vmax; height:48vmax; border-radius:50%; filter:blur(100px); opacity:.42; animation:drift 28s ease-in-out infinite alternate;}
+  .blob.b1{background:#6A35FF; top:-20vmax; left:-14vmax;}
+  .blob.b2{background:#FF4F8B; top:6vmax; right:-24vmax; opacity:.24; animation-duration:34s; animation-delay:-9s;}
+  .blob.b3{background:#12C6E6; bottom:-28vmax; left:18vmax; opacity:.18; animation-duration:40s; animation-delay:-16s;}
+  @keyframes drift{0%{transform:translate(0,0) scale(1);} 50%{transform:translate(7vmax,5vmax) scale(1.12);} 100%{transform:translate(-5vmax,9vmax) scale(.94);}}
+  .grid-fx{position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:58px 58px;
+    -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 25%,transparent 75%);
+            mask-image:radial-gradient(ellipse 75% 55% at 50% 0%,#000 25%,transparent 75%);}
+  .grain{position:absolute; inset:0; opacity:.06; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .wrap{max-width:1000px; padding-top:40px;}
+
+  /* ---------- hero ---------- */
+  header.hero{display:grid; grid-template-columns:1.15fr .85fr; gap:30px; align-items:center; margin-bottom:38px;}
+  .kicker{font-family:var(--mono); font-weight:500; letter-spacing:.08em; color:#CFC2FF; background:rgba(163,133,255,.1); border-color:rgba(163,133,255,.35); backdrop-filter:blur(8px);}
+  .kicker .pulse{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(65,232,172,.7); animation:pulse 1.8s infinite;}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(65,232,172,0);} 100%{box-shadow:0 0 0 0 rgba(65,232,172,0);}}
+  h1{font-family:var(--head); font-weight:700; font-size:clamp(38px,6.2vw,62px); line-height:1.02; letter-spacing:-.035em; margin:0 0 16px;}
+  h1 .grad{background:linear-gradient(100deg,#A385FF,#F472B6,#FF9A6B,#A385FF); background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 7s linear infinite;}
+  @keyframes shimmer{to{background-position:-250% 0;}}
+  .sub{font-size:16px; color:#B3B0C8;}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+  .hero-stats span{font-family:var(--mono); font-size:11.5px; color:var(--muted); padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03);}
+  .hero-stats b{color:var(--text); font-weight:700;}
+
+  /* hero illustration: a resume being scanned */
+  .scan-viz{position:relative; height:330px; perspective:900px;}
+  .doc{position:absolute; inset:18px 40px 18px 30px; border-radius:18px; padding:22px 20px; overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 90px -30px rgba(106,53,255,.55), inset 0 1px 0 rgba(255,255,255,.15);
+    transform:rotateY(-14deg) rotateX(6deg); backdrop-filter:blur(10px);}
+  .doc .ln{height:7px; border-radius:4px; background:rgba(255,255,255,.12); margin-bottom:11px;}
+  .doc .ln.h{height:12px; width:55%; background:rgba(255,255,255,.28); margin-bottom:16px;}
+  .doc .ln.hit{background:linear-gradient(90deg,rgba(163,133,255,.9),rgba(244,114,182,.7)); box-shadow:0 0 14px rgba(163,133,255,.6);}
+  .doc .gap{height:10px;}
+  .beam{position:absolute; left:0; right:0; height:70px; top:-70px;
+    background:linear-gradient(180deg,transparent,rgba(63,221,247,.22) 70%,rgba(63,221,247,.9) 98%,transparent);
+    animation:beam 3.2s cubic-bezier(.45,.05,.55,.95) infinite;}
+  .beam::after{content:''; position:absolute; left:0; right:0; bottom:2px; height:2px; background:var(--cyan); box-shadow:0 0 18px 3px var(--cyan);}
+  @keyframes beam{0%{top:-70px;} 100%{top:100%;}}
+  .float{position:absolute; font-family:var(--mono); font-size:12px; font-weight:700; padding:7px 11px; border-radius:10px;
+    background:rgba(16,13,30,.82); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(10px);
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.7); animation:bob 5s ease-in-out infinite;}
+  .float.f1{top:30px; right:4px; color:var(--green);}
+  .float.f2{top:150px; left:-6px; color:#CFC2FF; animation-delay:-1.6s;}
+  .float.f3{bottom:26px; right:16px; display:flex; align-items:center; gap:10px; color:var(--text); animation-delay:-3.1s;}
+  @keyframes bob{50%{transform:translateY(-10px);}}
+
+  /* ---------- glass panels ---------- */
+  .card, .skills-block, .job-card, .ats-box{
+    position:relative; background:var(--panel); border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 30px 80px -45px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .card{border-radius:22px; padding:24px;}
+  .card::before, .job-card::before{
+    content:''; position:absolute; inset:-1px; border-radius:inherit; padding:1px; pointer-events:none;
+    background:linear-gradient(135deg,rgba(163,133,255,.75),rgba(63,221,247,.2) 35%,transparent 60%,rgba(255,126,95,.55));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); mask-composite:exclude;
+  }
+
+  .tabs{display:inline-flex; gap:4px; padding:4px; border-radius:12px; background:rgba(0,0,0,.3); border:1px solid var(--line);}
+  .tab-btn{border:none; background:transparent; border-radius:9px; padding:8px 16px; font-family:var(--head);}
+  .tab-btn.active{background:linear-gradient(135deg,rgba(163,133,255,.35),rgba(244,114,182,.2)); color:#fff; box-shadow:inset 0 0 0 1px rgba(163,133,255,.5);}
+  textarea{background:rgba(0,0,0,.32); border-color:var(--line); border-radius:14px; min-height:200px; transition:border-color .2s, box-shadow .2s;}
+  textarea:focus{border-color:rgba(163,133,255,.7); box-shadow:0 0 0 4px rgba(163,133,255,.14);}
+  .drop-zone{background:rgba(0,0,0,.28); border-radius:14px; border-color:rgba(163,133,255,.35); padding:40px 18px; transition:border-color .2s, background .2s, transform .2s;}
+  .drop-zone:hover, .drop-zone.drag{border-color:var(--violet); background:rgba(163,133,255,.08);}
+  .drop-zone.drag{transform:scale(1.01);}
+  .drop-zone svg{width:34px; height:34px; stroke:var(--violet); animation:bob 2.6s ease-in-out infinite;}
+  .file-chip{border-radius:10px; background:rgba(65,232,172,.08); border-color:rgba(65,232,172,.35);}
+
+  .btn{position:relative; overflow:hidden; color:#fff; background:var(--grad); border-radius:12px; padding:14px 26px; font-size:15px;
+    font-family:var(--head); letter-spacing:.01em; box-shadow:0 14px 34px -14px rgba(244,114,182,.75);}
+  .btn::after{content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent); transform:skewX(-20deg); transition:left .6s;}
+  .btn:hover::after{left:120%;}
+  .btn:hover{box-shadow:0 18px 40px -12px rgba(244,114,182,.9);}
+
+  /* ---------- scanning loader ---------- */
+  .scan-loader{border-radius:16px; padding:18px 20px; background:rgba(0,0,0,.3); border:1px solid var(--line);}
+  .scan-track{position:relative; height:4px; border-radius:4px; background:rgba(255,255,255,.07); overflow:hidden; margin-bottom:14px;}
+  .scan-track::after{content:''; position:absolute; top:0; bottom:0; width:35%; border-radius:4px; background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent); animation:sweep 1.2s ease-in-out infinite;}
+  @keyframes sweep{0%{left:-35%;} 100%{left:100%;}}
+  .scan-steps{list-style:none; margin:0; padding:0; display:grid; gap:7px; font-family:var(--mono); font-size:12.5px; color:var(--muted);}
+  .scan-steps li{display:flex; align-items:center; gap:10px; transition:color .3s;}
+  .scan-steps li::before{content:''; width:8px; height:8px; border-radius:50%; border:1.5px solid currentColor;}
+  .scan-steps li.on{color:var(--text);}
+  .scan-steps li.on::before{background:var(--cyan); border-color:var(--cyan); box-shadow:0 0 10px var(--cyan);}
+  .scan-steps li.done{color:var(--green);}
+  .scan-steps li.done::before{background:var(--green); border-color:var(--green);}
+
+  /* ---------- skills + ATS overview ---------- */
+  .skills-block{border-radius:20px; padding:22px; margin:30px 0 8px;}
+  .skills-block h3{font-family:var(--mono); font-weight:500; letter-spacing:.08em; color:var(--muted); font-size:11.5px;}
+  .skill-chip{font-family:var(--body); color:#E4DCFF; background:linear-gradient(135deg,rgba(163,133,255,.18),rgba(244,114,182,.08)); border-color:rgba(163,133,255,.35); padding:5px 12px; animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;}
+  .skill-chips .skill-chip:nth-child(n){animation-delay:calc(var(--i,0) * 30ms);}
+  @keyframes pop{from{opacity:0; transform:scale(.7) translateY(6px);}}
+  .health-row span{font-family:var(--mono); font-size:11.5px; padding:6px 10px; border-radius:8px; background:rgba(0,0,0,.25); border:1px solid var(--line);}
+  .ats-box{border-radius:16px; padding:14px 16px; margin-top:16px; background:rgba(0,0,0,.25); box-shadow:none;}
+  .ats-box summary{display:flex; align-items:center; gap:14px; list-style:none;}
+  .ats-box summary::-webkit-details-marker{display:none;}
+  .ats-box summary .ats-title{display:flex; flex-direction:column; gap:2px; font-size:15px;}
+  .ats-box summary .ats-title em{font-style:normal; color:var(--muted); font-weight:500; font-size:12px; font-family:var(--mono);}
+  .ats-hint{margin-left:0;}
+  .ats-box .caret{margin-left:auto; color:var(--muted); transition:transform .25s;}
+  .ats-box[open] .caret{transform:rotate(180deg);}
+  .ats-bar{height:7px; background:rgba(255,255,255,.07);}
+  .ats-bar div{background:linear-gradient(90deg,var(--violet),var(--pink),var(--coral)); box-shadow:0 0 12px rgba(244,114,182,.5); animation:grow 1s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes grow{from{width:0;}}
+  .ats-bar-row b{font-family:var(--mono); font-size:12px;}
+
+  /* ---------- gauges ---------- */
+  .gauge{--size:64px; --c:var(--violet); --p:0; position:relative; flex:0 0 auto; width:var(--size); height:var(--size); border-radius:50%;
+    display:grid; place-items:center; background:conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255,255,255,.08) 0);
+    filter:drop-shadow(0 0 10px color-mix(in srgb, var(--c) 45%, transparent)); animation:fill 1.3s cubic-bezier(.2,.8,.2,1) .15s forwards;}
+  .gauge::before{content:''; position:absolute; inset:6px; border-radius:50%; background:#110E1F;}
+  .gauge b{position:relative; font-family:var(--mono); font-weight:700; font-size:16px; color:var(--text);}
+  .gauge b small{font-size:10px; color:var(--muted); font-weight:500;}
+  .gauge.sm{--size:52px;} .gauge.sm b{font-size:14px;}
+  .gauge.high{--c:var(--green);} .gauge.mid{--c:var(--violet);} .gauge.low{--c:var(--coral);}
+  @keyframes fill{to{--p:var(--v);}}
+  .gauges{display:flex; gap:14px;}
+  .gauge-wrap{display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .gauge-wrap span{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);}
+
+  /* ---------- results ---------- */
+  .results-head h2{font-family:var(--head); font-size:24px; letter-spacing:-.02em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .results-head .count{font-family:var(--mono); font-size:11.5px;}
+  .job-list{gap:16px;}
+  .job-card{border-radius:20px; padding:22px; overflow:hidden; transition:transform .25s, box-shadow .25s;}
+  .job-card::before{opacity:.35; transition:opacity .25s;}
+  .job-card:hover{transform:translateY(-3px); box-shadow:0 30px 70px -35px rgba(106,53,255,.65);}
+  .job-card:hover::before{opacity:1;}
+  .job-card::after{content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(163,133,255,.13),transparent 45%);}
+  .job-card:hover::after{opacity:1;}
+  .job-card > *{position:relative; z-index:1;}
+  .job-card.enter{animation:rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d,0ms);}
+  @keyframes rise{from{opacity:0; transform:translateY(18px) scale(.985);}}
+  .rank{display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--violet); background:rgba(163,133,255,.12); border:1px solid rgba(163,133,255,.3); border-radius:6px; padding:2px 7px; margin-bottom:9px;}
+  .job-card:first-child .rank{color:#111; background:var(--grad); border-color:transparent;}
+  .job-title{font-family:var(--head); font-size:18px; letter-spacing:-.01em;}
+  .job-meta{font-size:13px;}
+  .job-tag{font-size:11.5px; border-radius:8px; padding:4px 9px;}
+  .job-tag.matched{color:var(--green); background:rgba(65,232,172,.08); border-color:rgba(65,232,172,.35);}
+  .job-tag.missing{color:#FFB39E; background:rgba(255,126,95,.05);}
+  .tailor-btn{border-radius:10px; padding:9px 14px; background:rgba(163,133,255,.1); transition:background .2s, border-color .2s;}
+  .tailor-btn:hover{background:rgba(163,133,255,.2);}
+  .job-apply{border:none; padding:9px 14px; border-radius:10px; color:#fff; background:rgba(255,255,255,.06); border:1px solid var(--line); transition:background .2s, transform .2s;}
+  .job-apply:hover{color:#fff; background:var(--grad); border-color:transparent; transform:translateX(2px);}
+  .advice{background:rgba(0,0,0,.3); border-radius:16px; padding:20px; animation:rise .4s cubic-bezier(.2,.8,.2,1) both;}
+  .adv-sec h4{font-size:15px; letter-spacing:-.01em;}
+  .adv-draft{background:rgba(163,133,255,.07); border-color:rgba(163,133,255,.3);}
+  .more-row .tab-btn{border:1px solid var(--line); background:rgba(255,255,255,.04); padding:10px 20px; border-radius:10px;}
+  .empty-state, .error-box{border-radius:16px;}
+  footer.foot{border-top-color:var(--line);}
+
+  @media (max-width:820px){
+    header.hero{grid-template-columns:1fr;}
+    .scan-viz{display:none;}
+  }
+  @media (max-width:560px){
+    .gauges{gap:10px;}
+    .gauge{--size:54px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .blob, h1 .grad, .beam, .float, .drop-zone svg, .kicker .pulse, .scan-track::after, .skill-chip, .job-card.enter, .advice, .ats-bar div{animation:none !important;}
+    .gauge{animation:none; --p:var(--v);}
+    .btn::after{display:none;}
+  }
 </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-fx"></div><div class="grain"></div></div>
 <div class="wrap">
 
   <header class="hero">
-    <span class="kicker">● Live job matching</span>
-    <h1>Resume <span>↔</span> Job Matcher</h1>
+   <div class="hero-copy">
+    <span class="kicker"><span class="pulse"></span> Live job matching</span>
+    <h1>Find the jobs your <span class="grad">resume already fits.</span></h1>
     <p class="sub">Paste or upload a resume and get it instantly ranked against live job listings pulled from a public job board, then get specific tips on restructuring your resume for each role.</p>
     <div class="privacy-note">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       Runs entirely in your browser — your resume is never uploaded or stored anywhere.
     </div>
+    <div class="hero-stats"><span><b>170+</b> skills tracked</span><span><b>ATS</b> score per job</span><span><b>0</b> bytes uploaded</span></div>
+   </div>
+   <div class="scan-viz" aria-hidden="true">
+    <div class="doc">
+      <div class="ln h"></div>
+      <div class="ln" style="width:80%"></div><div class="ln" style="width:62%"></div>
+      <div class="gap"></div>
+      <div class="ln hit" style="width:44%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:72%"></div>
+      <div class="gap"></div>
+      <div class="ln" style="width:84%"></div><div class="ln hit" style="width:58%"></div><div class="ln" style="width:66%"></div><div class="ln" style="width:78%"></div>
+      <div class="beam"></div>
+    </div>
+    <div class="float f1">✓ Python</div>
+    <div class="float f2">✓ Stakeholder mgmt</div>
+    <div class="float f3"><span class="gauge sm high" style="--v:87"><b>87</b></span><span>fit for<br>Data Analyst</span></div>
+   </div>
   </header>
 
   <div class="card">
@@ -256,7 +473,7 @@
     </div>
 
     <div class="cta-row">
-      <button class="btn" id="matchBtn">Find my matches</button>
+      <button class="btn" id="matchBtn">Find my matches →</button>
       <span class="hint-err" id="inputHint"></span>
     </div>
 
@@ -803,14 +1020,14 @@ function renderSkills(skills, analysis){
   host.innerHTML = `
     <div class="skills-block">
       <h3>Detected in your resume (${skills.length})</h3>
-      <div class="skill-chips">${skills.slice().sort(byWeight).map(s => `<span class="skill-chip">${esc(label(s))}</span>`).join('')}</div>
+      <div class="skill-chips">${skills.slice().sort(byWeight).map((s, i) => `<span class="skill-chip" style="--i:${i}">${esc(label(s))}</span>`).join('')}</div>
       <div class="health-row">
         <span>Sections found: <b>${found.length ? esc(found.join(', ')) : 'none detected'}</b></span>
         <span>Bullets with numbers: <b>${analysis.quantified.length}/${statements}</b></span>
         <span>Length: <b>~${analysis.words} words</b></span>
       </div>
       <details class="ats-box">
-        <summary>ATS format score (approx.): <span class="ats-num ${atsClass(currentFormat.score)}">${currentFormat.score}/100</span> <span class="ats-hint">How readable your resume is to applicant-tracking systems. Click for the breakdown.</span></summary>
+        <summary><span class="gauge ${atsClass(currentFormat.score)}" style="--v:${currentFormat.score}"><b>${currentFormat.score}</b></span><span class="ats-title">ATS format score <em>approximate · out of 100</em><span class="ats-hint">How readable your resume is to applicant-tracking systems. Click for the breakdown.</span></span><span class="caret">▾</span></summary>
         <div class="ats-bars">${currentFormat.items.map(it => atsBar(it.label, it.pts, it.max)).join('')}</div>
         <ul class="adv-list" style="margin-top:12px">${currentFormat.items.filter(it => it.pts < it.max).map(it => `<li><b>${esc(it.label)}:</b> ${esc(it.tip)}</li>`).join('') || '<li>Nothing to fix. Nice work.</li>'}</ul>
       </details>
@@ -830,24 +1047,30 @@ let currentResumeText = '';
 let shownCount = 0;
 const PAGE_SIZE = 15;
 
+let animateFrom = 0;
 function jobCard(job, idx){
+  const ats = jobAtsScore(job, currentFormat.score, currentResumeText).score;
+  const enter = idx >= animateFrom ? ' enter' : '';
   const loc = job.location || (job.remote ? 'Remote' : 'Location not specified');
   const remote = job.remote && job.location && !/remote/i.test(job.location) ? `<span class="dot">·</span>Remote` : '';
   const ago = timeAgo(job.created_at);
   const url = safeUrl(job.url);
   const missShow = job._missing.slice(0, 8);
   return `
-    <div class="job-card">
+    <div class="job-card${enter}" style="--d:${Math.max(0, idx - animateFrom) * 70}ms">
       <div class="job-top">
         <div class="job-head">
+          <span class="rank">#${String(idx + 1).padStart(2, '0')}</span>
           <h3 class="job-title"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(job.title || 'Untitled role')}</a></h3>
           <div class="job-meta">${esc(job.company_name || 'Unknown company')}<span class="dot">·</span>${esc(loc)}${remote}${ago ? `<span class="dot">·</span>${esc(ago)}` : ''}</div>
         </div>
-        <div class="match-badge" title="Share of the skills this posting mentions that also appear in your resume (specific skills count more than soft skills)">
-          <div class="match-pct ${matchClass(job._percent)}">${job._percent}%</div>
-          <div class="match-lbl">fit</div>
-          <div class="match-bar"><div style="width:${job._percent}%"></div></div>
-          <div class="ats-chip ${atsClass(jobAtsScore(job, currentFormat.score, currentResumeText).score)}" title="Approximate ATS score for this job: keyword match + job-title match + resume format">ATS ≈ ${jobAtsScore(job, currentFormat.score, currentResumeText).score}</div>
+        <div class="gauges">
+          <div class="gauge-wrap" title="Share of the skills this posting mentions that also appear in your resume (specific skills count more than soft skills)">
+            <div class="gauge ${matchClass(job._percent)}" style="--v:${job._percent}"><b>${job._percent}<small>%</small></b></div><span>Fit</span>
+          </div>
+          <div class="gauge-wrap" title="Approximate ATS score for this job: keyword match + job-title match + resume format">
+            <div class="gauge ${atsClass(ats)}" style="--v:${ats}"><b>${ats}</b></div><span>ATS ≈</span>
+          </div>
         </div>
       </div>
       <div class="job-why">You have <b>${job._matched.length}</b> of the <b>${job._jobSkills.length}</b> skills this posting mentions.</div>
@@ -901,10 +1124,36 @@ document.getElementById('resultsHost').addEventListener('click', (e) => {
     return;
   }
   if(e.target.id === 'moreBtn'){
+    animateFrom = shownCount;
     shownCount += PAGE_SIZE;
     renderResults();
   }
 });
+
+document.getElementById('resultsHost').addEventListener('pointermove', (e) => {
+  const card = e.target.closest('.job-card');
+  if(!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+
+/* ============ scanning loader ============ */
+const SCAN_STEPS = ['Parsing your resume', 'Pulling live listings', 'Scoring fit & ATS', 'Ranking matches'];
+let scanTimer = null;
+function startScan(){
+  statusArea.innerHTML = `<div class="scan-loader" role="status" aria-live="polite"><div class="scan-track"></div>
+    <ul class="scan-steps">${SCAN_STEPS.map((t, i) => `<li class="${i === 0 ? 'on' : ''}">${t}</li>`).join('')}</ul></div>`;
+  let step = 0;
+  const items = statusArea.querySelectorAll('.scan-steps li');
+  scanTimer = setInterval(() => {
+    if(step >= items.length - 1) return;
+    items[step].className = 'done';
+    items[++step].className = 'on';
+  }, 450);
+}
+function stopScan(){ clearInterval(scanTimer); scanTimer = null; statusArea.innerHTML = ''; }
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 /* ============ main flow ============ */
 const matchBtn = document.getElementById('matchBtn');
@@ -928,7 +1177,7 @@ matchBtn.addEventListener('click', async () => {
   document.getElementById('skillsHost').innerHTML = '';
   document.getElementById('resultsHost').innerHTML = '';
   matchBtn.disabled = true;
-  statusArea.innerHTML = `<div class="loading-row"><span class="spinner"></span> Fetching live listings and scoring matches…</div>`;
+  startScan();
 
   const skills = findSkills(text);
   currentAnalysis = analyzeResume(text);
@@ -937,19 +1186,22 @@ matchBtn.addEventListener('click', async () => {
   renderSkills(skills, currentAnalysis);
 
   if(!skills.some(s => HARD_GROUPS.has(SKILL_INFO.get(s).group))){
-    statusArea.innerHTML = '';
+    stopScan();
     document.getElementById('resultsHost').innerHTML = `<div class="empty-state">We couldn't detect any specific skills (tools, technologies or business areas) in that text. Try pasting a more detailed resume.</div>`;
     matchBtn.disabled = false;
     return;
   }
 
   try{
-    const jobs = await fetchJobs(3);
+    // Keep the scan animation on screen briefly even when listings come from cache.
+    const [jobs] = await Promise.all([fetchJobs(3), sleep(1400)]);
     currentRanked = scoreJobs(jobs, skills);
     shownCount = PAGE_SIZE;
-    statusArea.innerHTML = '';
+    animateFrom = 0;
+    stopScan();
     renderResults();
   } catch(err){
+    clearInterval(scanTimer);
     statusArea.innerHTML = `<div class="error-box"><b>Couldn't load live listings.</b> The job board API might be temporarily unavailable, or your network/browser is blocking the request. Please try again in a moment.</div>`;
   } finally {
     matchBtn.disabled = false;
